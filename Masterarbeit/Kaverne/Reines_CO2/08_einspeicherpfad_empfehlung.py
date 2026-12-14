@@ -2,11 +2,12 @@
 """
 Kaverne Schritt 08 (reines CO₂) - Einspeicherpfad: vom Netz zum Kavernenkopf
 ============================================================================
-Stand 09.11.2026. Schlichte Phasendiagramme für die Arbeit, Erklärung der Pfeile im Text.
+Stand 09.11.2026, aktualisiert 14.12.2026 (S2 bei leerer Kaverne einstufig). Schlichte Phasendiagramme für die Arbeit, Erklärung der Pfeile im Text.
 
 Regel (angelehnt an Q-012 Folie 16 und Q-030 S. 15/32):
   Kavernendruck an der LCCS bis etwa 155 bar: gasförmig einspeisen, Kopf auf 40 °C.
-      S1: bei 91 bar vorwärmen, dann Ventil.  S2: nur so weit verdichten wie nötig, Kühler 40 °C.
+      S1: bei 91 bar vorwärmen, dann Ventil.  S2: nur so weit verdichten wie nötig, Kühler 40 °C
+      (bei leerer Kaverne eine Stufe, ab rund 76 bar Kopfdruck zwei Stufen mit 55 bar Zwischendruck).
   ab etwa 160 bar: dicht einspeisen (S1 Ventil bzw. Pumpe, S2 Pfad B mit Ventil bzw. Pumpe).
 Kopfzustände aus Schritt 07 (einspeicherstrategie.json, 50.000 Nm³/h). Der Kopf bei 40 °C ist für
 S1 und S2 derselbe (gleiche Säule), deshalb gilt die S2-Gasroute auch für S1.
@@ -92,11 +93,11 @@ def grund(ax):
     ax.grid(alpha=0.25, zorder=0)
 
 
-def pfeil(ax, pts, farbe, nr=None, at=0.5, d=(0, 0)):
+def pfeil(ax, pts, farbe, nr=None, at=0.5, d=(0, 0), lw=1.9, ls="-", z=6):
     pts = np.asarray(pts, dtype=float)
-    ax.plot(pts[:, 0], pts[:, 1], color=farbe, lw=1.9, zorder=6, solid_capstyle="round")
-    ax.annotate("", pts[-1], pts[-2], arrowprops=dict(arrowstyle="-|>", color=farbe, lw=1.9, mutation_scale=10),
-                zorder=7)
+    ax.plot(pts[:, 0], pts[:, 1], color=farbe, lw=lw, ls=ls, zorder=z, solid_capstyle="round")
+    ax.annotate("", pts[-1], pts[-2], arrowprops=dict(arrowstyle="-|>", color=farbe, lw=lw, mutation_scale=10),
+                zorder=z + 1)
     if nr is not None:
         i = int(round(at * (len(pts) - 1)))
         if len(pts) == 2:
@@ -129,13 +130,21 @@ a1.set_title("S1: flüssig aus dem Netz (91 bar / 15 °C)", loc="left", fontsize
 
 # S2
 _, V1, ZK, V2 = eb.zweistufig(st, eb.P_UEK, p_zw=eb.P_ZW, T_zk=eb.T_ZK)
-pfeil(a2, [(eb.T_S2, eb.p_S2), (V1["T2"], eb.P_ZW)], GEM, 1, d=(1.5, -4.5))
-pfeil(a2, [(V1["T2"], eb.P_ZW), (eb.T_ZK, eb.P_ZW)], GEM, 2, d=(0, -4))
 pv = gas_leer["p_verdichter"]
-if pv > eb.P_ZW:
+kv2 = s2_voll["kopf"]
+if gas_leer["n_stufen"] == 1:
+    # leere Kaverne: eine Stufe bis zum Kopfdruck, dann Nachkühler 40 °C (Stand 14.12.2026).
+    # Die Stufe liegt fast auf Stufe 1 des Wegs bei voller Kaverne, deshalb gestrichelt obendrauf.
+    pfeil(a2, [(eb.T_S2, eb.p_S2), (V1["T2"], eb.P_ZW)], VOLL, 2, d=(3.5, -4.5))
+    pfeil(a2, [(V1["T2"], eb.P_ZW), (eb.T_ZK, eb.P_ZW)], VOLL, 3, d=(0, -4))
+    V1l = eb.stufe(st, eb.p_S2, eb.T_S2, pv, eb.eta_V1)
+    pfeil(a2, [(eb.T_S2, eb.p_S2), (V1l["T2"], pv), (kb.T_NACHKUEHLER, pv)], LEER, 1, at=0.5, d=(4, 4),
+          lw=1.4, ls=(0, (3, 1.6)), z=10)
+else:
+    pfeil(a2, [(eb.T_S2, eb.p_S2), (V1["T2"], eb.P_ZW)], GEM, 1, d=(1.5, -4.5))
+    pfeil(a2, [(V1["T2"], eb.P_ZW), (eb.T_ZK, eb.P_ZW)], GEM, 2, d=(0, -4))
     V2l = eb.stufe(st, eb.P_ZW, eb.T_ZK, pv, eb.eta_V2)
     pfeil(a2, [(eb.T_ZK, eb.P_ZW), (V2l["T2"], pv), (kb.T_NACHKUEHLER, pv)], LEER, 3, at=0.0, d=(5, 5.5))
-kv2 = s2_voll["kopf"]
 pfeil(a2, [(eb.T_ZK, eb.P_ZW), (V2["T2"], eb.P_UEK)], VOLL, 4, d=(3.5, -2))
 pfeil(a2, [(V2["T2"], eb.P_UEK), (eb.T_K, eb.P_UEK)], VOLL, 5, d=(0, 4))
 pfeil(a2, [(eb.T_K, eb.P_UEK), (kv2["T"], kv2["p"])], VOLL, 6, d=(-4, 0))
@@ -144,9 +153,11 @@ punkt(a2, kg["T"], kg["p"], "leer", LEER, dx=-2.5, dy=0, ha="right", mk="D")
 punkt(a2, kv2["T"], kv2["p"], "voll", VOLL, dx=2.5, dy=3, mk="D")
 a2.set_title("S2: gasförmig aus dem Netz (30 bar / 15 °C)", loc="left", fontsize=8.3, weight="bold", color=VOLL)
 
-fig.legend(handles=[Line2D([], [], color=LEER, lw=2, label="Weg bei leerer Kaverne"),
-                    Line2D([], [], color=VOLL, lw=2, label="Weg bei voller Kaverne"),
-                    Line2D([], [], color=GEM, lw=2, label="gemeinsamer Weg")],
+griffe = [Line2D([], [], color=LEER, lw=2, label="Weg bei leerer Kaverne"),
+          Line2D([], [], color=VOLL, lw=2, label="Weg bei voller Kaverne")]
+if gas_leer["n_stufen"] != 1:
+    griffe.append(Line2D([], [], color=GEM, lw=2, label="gemeinsamer Weg"))
+fig.legend(handles=griffe,
            loc="lower center", ncol=3, fontsize=6.6, frameon=False, bbox_to_anchor=(0.5, -0.01))
 fig.tight_layout(rect=(0, 0.06, 1, 1))
 fig.savefig(ORDNER / "abb_K08_einspeicherpfad.png", bbox_inches="tight")

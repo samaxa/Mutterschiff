@@ -1,11 +1,12 @@
 {
  "erzeugt_von": "07_einspeicherstrategie.py",
- "stand": "09.11.2026",
+ "stand": "14.12.2026",
  "regeln": {
   "mindestabstand_bar": 3.0,
   "T_nachkuehler": 40.0,
   "p_verdichter_max": 91.0,
-  "T_stufe_max": 95.0
+  "T_stufe_max": 95.0,
+  "p_zwischen": 55.0
  },
  "tabelle": {
   "50.000 Nm³/h": {
@@ -26,6 +27,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 17.79542496101567
      },
@@ -44,6 +46,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 18.233662127455773
      },
@@ -62,6 +65,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 18.647716379930444
      },
@@ -80,6 +84,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 19.03965394782
      },
@@ -98,6 +103,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 19.411246614170977
      },
@@ -116,6 +122,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 19.764030839899476
      },
@@ -134,6 +141,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 20.099351725163615
      },
@@ -152,6 +160,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 20.41839649918728
      },
@@ -170,6 +179,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 20.722220531911148
      },
@@ -188,6 +198,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 21.011767865019237
      },
@@ -206,6 +217,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 21.28788766372884
      },
@@ -224,6 +236,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 21.55134751649831
      },
@@ -242,6 +255,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 21.802844381053546
      },
@@ -260,6 +274,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 22.043013618049315
      },
@@ -278,6 +293,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 22.27243654924223
      },
@@ -296,6 +312,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 22.491646825753037
      },
@@ -314,6 +331,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 22.701135834782974
      },
@@ -332,6 +350,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 22.90135732165112
      },
@@ -350,6 +369,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.092731366969304
      },
@@ -368,6 +388,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.275647828114245
      },
@@ -386,6 +407,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.45046933268725
      },
@@ -404,6 +426,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.617533896091345
      },
@@ -422,6 +445,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.777157219433548
      },
@@ -440,6 +464,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.929634715858526
      },
@@ -458,6 +483,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 24.07524330399741
      },
@@ -476,6 +502,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 24.214243000949182
      },
@@ -494,6 +521,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 244.82485916053105,
       "T_lccs": 25.23052208625643
      },
@@ -512,6 +540,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 244.82485916053105,
       "T_lccs": 25.36277782823447
      },
@@ -530,6 +559,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 244.82485916053105,
       "T_lccs": 25.488936394948382
      }
@@ -550,6 +580,7 @@
       "T_vorw": 53.3583984375,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 434.65755314949445,
       "T_lccs": 41.00671913581857
      },
@@ -568,6 +599,7 @@
       "T_vorw": 52.357421875,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 431.4099265779811,
       "T_lccs": 44.03716475357692
      },
@@ -586,6 +618,7 @@
       "T_vorw": 51.34521484375,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 427.9320409983447,
       "T_lccs": 46.852036617930025
      },
@@ -604,6 +637,7 @@
       "T_vorw": 50.33203125,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 424.22094984589927,
       "T_lccs": 49.455574974097715
      },
@@ -622,6 +656,7 @@
       "T_vorw": 49.328125,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 420.2731152586515,
       "T_lccs": 51.84914807832968
      },
@@ -640,6 +675,7 @@
       "T_vorw": 48.34375,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 416.0855415174553,
       "T_lccs": 54.03164504867584
      },
@@ -658,6 +694,7 @@
       "T_vorw": 47.388671875,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 411.6554886104148,
       "T_lccs": 55.99964235150401
      },
@@ -676,6 +713,7 @@
       "T_vorw": 48.21240234375,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 415.4994786812252,
       "T_lccs": 60.08852062089238
      },
@@ -694,6 +732,7 @@
       "T_vorw": 46.5166015625,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 407.2204126241312,
       "T_lccs": 60.6031922482216
      },
@@ -712,6 +751,7 @@
       "T_vorw": 45.02294921875,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 398.48012642308254,
       "T_lccs": 60.95071431857491
      },
@@ -730,6 +770,7 @@
       "T_vorw": 43.73876953125,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 389.34231589221895,
       "T_lccs": 61.09567707985144
      },
@@ -748,6 +789,7 @@
       "T_vorw": 42.41259765625,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 377.55843542598683,
       "T_lccs": 60.454834802768914
      },
@@ -766,6 +808,7 @@
       "T_vorw": 41.380859375,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 366.33566745408064,
       "T_lccs": 59.68165497130303
      },
@@ -784,6 +827,7 @@
       "T_vorw": 40.49072265625,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 355.70948911002375,
       "T_lccs": 58.690742758398414
      },
@@ -802,6 +846,7 @@
       "T_vorw": 39.61962890625,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 345.4014285587527,
       "T_lccs": 57.37362855636684
      },
@@ -820,6 +865,7 @@
       "T_vorw": 38.638671875,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 335.15818207893335,
       "T_lccs": 55.64685075861007
      },
@@ -838,6 +884,7 @@
       "T_vorw": 37.4033203125,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 324.71846020773654,
       "T_lccs": 53.43250338250016
      },
@@ -856,6 +903,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 22.90135732165112
      },
@@ -874,6 +922,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.092731366969304
      },
@@ -892,6 +941,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.275647828114245
      },
@@ -910,6 +960,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.45046933268725
      },
@@ -928,6 +979,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.617533896091345
      },
@@ -946,6 +998,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.777157219433548
      },
@@ -964,6 +1017,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.929634715858526
      },
@@ -982,6 +1036,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 24.07524330399741
      },
@@ -1000,6 +1055,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 24.214243000949182
      },
@@ -1018,6 +1074,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 244.82485916053105,
       "T_lccs": 25.23052208625643
      },
@@ -1036,6 +1093,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 244.82485916053105,
       "T_lccs": 25.36277782823447
      },
@@ -1054,6 +1112,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 244.82485916053105,
       "T_lccs": 25.488936394948382
      }
@@ -1077,6 +1136,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 26.01470302466288
      },
@@ -1095,6 +1155,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 26.945576345335212
      },
@@ -1113,6 +1174,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 27.80094055697515
      },
@@ -1131,6 +1193,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 28.592901039322328
      },
@@ -1149,6 +1212,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 29.33043882788155
      },
@@ -1167,6 +1231,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 30.020465597999873
      },
@@ -1185,6 +1250,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 30.668437504250733
      },
@@ -1203,6 +1269,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 31.278758662840005
      },
@@ -1221,6 +1288,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 31.855056164804296
      },
@@ -1239,6 +1307,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 32.400371392356874
      },
@@ -1257,6 +1326,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 32.91729456379437
      },
@@ -1275,6 +1345,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 33.408061461362195
      },
@@ -1293,6 +1364,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 33.87462352132212
      },
@@ -1311,6 +1383,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 34.31870020970405
      },
@@ -1329,6 +1402,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 34.74181852704885
      },
@@ -1347,6 +1421,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 35.14534369559556
      },
@@ -1365,6 +1440,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 35.53050320434863
      },
@@ -1383,6 +1459,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 35.89840609351853
      },
@@ -1401,6 +1478,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 36.25005866541005
      },
@@ -1419,6 +1497,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 36.58637742423281
      },
@@ -1437,6 +1516,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 36.90819989552773
      },
@@ -1455,6 +1535,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 37.2162937574094
      },
@@ -1473,6 +1554,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 37.51136462080683
      },
@@ -1491,6 +1573,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 37.79406271147309
      },
@@ -1509,6 +1592,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 277.30332187387404,
       "T_lccs": 39.58353573412802
      },
@@ -1527,6 +1611,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 277.30332187387404,
       "T_lccs": 39.85964488953039
      },
@@ -1545,6 +1630,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 277.30332187387404,
       "T_lccs": 40.12441121258115
      },
@@ -1563,6 +1649,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 277.30332187387404,
       "T_lccs": 40.37835388654196
      },
@@ -1581,6 +1668,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 277.30332187387404,
       "T_lccs": 40.62195580829939
      }
@@ -1595,12 +1683,13 @@
       "abstand_bar": 18.111969592065137,
       "zweiphasig_im_strang": false,
       "v_max": 6.681222632681837,
-      "w": 34.37464020740754,
-      "q_kuehl": 37.92931151572253,
+      "w": 34.46828630807835,
+      "q_kuehl": 38.02295761639334,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 55.66101414240238,
+      "n_stufen": 1,
       "h_lccs": 470.56318893443165,
       "T_lccs": 59.4074867558611
      },
@@ -1613,12 +1702,13 @@
       "abstand_bar": 14.980285896716019,
       "zweiphasig_im_strang": false,
       "v_max": 6.129508312021675,
-      "w": 37.222579141787946,
-      "q_kuehl": 45.805296953715526,
+      "w": 37.74806833861254,
+      "q_kuehl": 46.33078615054012,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 58.7926978377515,
+      "n_stufen": 1,
       "h_lccs": 465.5435722577405,
       "T_lccs": 60.28528281606168
      },
@@ -1631,12 +1721,13 @@
       "abstand_bar": 11.927803960225482,
       "zweiphasig_im_strang": false,
       "v_max": 5.635076049530334,
-      "w": 39.887684784768396,
-      "q_kuehl": 53.72273660560745,
+      "w": 40.816503289364846,
+      "q_kuehl": 54.6515551102039,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 61.845179774242034,
+      "n_stufen": 1,
       "h_lccs": 460.28532789163023,
       "T_lccs": 61.131386491311275
      },
@@ -1649,12 +1740,13 @@
       "abstand_bar": 9.02684918598601,
       "zweiphasig_im_strang": false,
       "v_max": 5.189706641943698,
-      "w": 42.376966567721865,
-      "q_kuehl": 61.706073060294045,
+      "w": 43.68166734016313,
+      "q_kuehl": 63.01077383273531,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 64.80522535893785,
+      "n_stufen": 1,
       "h_lccs": 454.7923662371979,
       "T_lccs": 61.952727866428745
      },
@@ -1667,12 +1759,13 @@
       "abstand_bar": 9.025967665684902,
       "zweiphasig_im_strang": false,
       "v_max": 4.786101296978695,
-      "w": 44.69338566758756,
-      "q_kuehl": 69.77288555380875,
+      "w": 46.34701705203622,
+      "q_kuehl": 71.42651693825741,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 67.65625647203737,
+      "n_stufen": 1,
       "h_lccs": 449.0410555366447,
       "T_lccs": 62.73921415066968
      },
@@ -1685,12 +1778,13 @@
       "abstand_bar": 9.030437146476913,
       "zweiphasig_im_strang": false,
       "v_max": 4.418691735449291,
-      "w": 46.84043019237237,
-      "q_kuehl": 77.94786961623907,
+      "w": 48.81664901520156,
+      "q_kuehl": 79.92408843906827,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 70.38351640690384,
+      "n_stufen": 1,
       "h_lccs": 443.0260249414932,
       "T_lccs": 63.487267516717
      },
@@ -1703,12 +1797,13 @@
       "abstand_bar": 9.026758307855914,
       "zweiphasig_im_strang": false,
       "v_max": 4.082166574366144,
-      "w": 48.815767463744464,
-      "q_kuehl": 86.23707341410062,
+      "w": 51.08799229127487,
+      "q_kuehl": 88.50929824163103,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 72.96585442959457,
+      "n_stufen": 1,
       "h_lccs": 436.70427222168865,
       "T_lccs": 64.17423114362316
      },
@@ -1721,12 +1816,13 @@
       "abstand_bar": 9.023763238653487,
       "zweiphasig_im_strang": false,
       "v_max": 3.7729943133507455,
-      "w": 50.62087984838581,
-      "q_kuehl": 94.66187368394236,
+      "w": 53.1628858381963,
+      "q_kuehl": 97.20387967375285,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 75.38791340269604,
+      "n_stufen": 1,
       "h_lccs": 430.0765512085799,
       "T_lccs": 64.79227980042367
      },
@@ -1745,6 +1841,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 77.6340101513583,
+      "n_stufen": 2,
       "h_lccs": 423.13892584689705,
       "T_lccs": 65.32498594965375
      },
@@ -1763,6 +1860,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 79.68776921223986,
+      "n_stufen": 2,
       "h_lccs": 415.88056650784546,
       "T_lccs": 65.74740234211163
      },
@@ -1781,6 +1879,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 81.53904930391562,
+      "n_stufen": 2,
       "h_lccs": 408.3129015249783,
       "T_lccs": 66.03577399586146
      },
@@ -1799,6 +1898,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 83.1878790684443,
+      "n_stufen": 2,
       "h_lccs": 400.4738577432963,
       "T_lccs": 66.1678101497223
      },
@@ -1817,6 +1917,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 84.64501825223081,
+      "n_stufen": 2,
       "h_lccs": 392.4170104144094,
       "T_lccs": 66.11982010182419
      },
@@ -1835,6 +1936,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 85.95103610426953,
+      "n_stufen": 2,
       "h_lccs": 384.2667445139241,
       "T_lccs": 65.88298138553228
      },
@@ -1853,6 +1955,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 87.12332667010561,
+      "n_stufen": 2,
       "h_lccs": 376.0236799420811,
       "T_lccs": 65.41633812140634
      },
@@ -1871,6 +1974,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 88.22769277920354,
+      "n_stufen": 2,
       "h_lccs": 367.81499542192853,
       "T_lccs": 64.72053861075244
      },
@@ -1889,6 +1993,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 89.33904683656945,
+      "n_stufen": 2,
       "h_lccs": 359.7589466062305,
       "T_lccs": 63.808362029368936
      },
@@ -1907,6 +2012,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 90.58597732061025,
+      "n_stufen": 2,
       "h_lccs": 352.1112680442847,
       "T_lccs": 62.74980906303591
      },
@@ -1925,6 +2031,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 273.81916497156914,
       "T_lccs": 36.25005866541005
      },
@@ -1943,6 +2050,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 273.81916497156914,
       "T_lccs": 36.58637742423281
      },
@@ -1961,6 +2069,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 273.81916497156914,
       "T_lccs": 36.90819989552773
      },
@@ -1979,6 +2088,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 273.81916497156914,
       "T_lccs": 37.2162937574094
      },
@@ -1997,6 +2107,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 273.81916497156914,
       "T_lccs": 37.51136462080683
      },
@@ -2015,6 +2126,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 273.81916497156914,
       "T_lccs": 37.79406271147309
      },
@@ -2033,6 +2145,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 277.30332187387404,
       "T_lccs": 39.58353573412802
      },
@@ -2051,6 +2164,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 277.30332187387404,
       "T_lccs": 39.85964488953039
      },
@@ -2069,6 +2183,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 277.30332187387404,
       "T_lccs": 40.12441121258115
      },
@@ -2087,6 +2202,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 277.30332187387404,
       "T_lccs": 40.37835388654196
      },
@@ -2105,6 +2221,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 277.30332187387404,
       "T_lccs": 40.62195580829939
      }
@@ -2130,6 +2247,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 17.79542496101567
      },
@@ -2148,6 +2266,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 18.233662127455773
      },
@@ -2166,6 +2285,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 18.647716379930444
      },
@@ -2184,6 +2304,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 19.03965394782
      },
@@ -2202,6 +2323,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 19.411246614170977
      },
@@ -2220,6 +2342,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 19.764030839899476
      },
@@ -2238,6 +2361,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 20.099351725163615
      },
@@ -2256,6 +2380,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 20.41839649918728
      },
@@ -2274,6 +2399,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 20.722220531911148
      },
@@ -2292,6 +2418,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 21.011767865019237
      },
@@ -2310,6 +2437,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 21.28788766372884
      },
@@ -2328,6 +2456,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 21.55134751649831
      },
@@ -2346,6 +2475,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 21.802844381053546
      },
@@ -2364,6 +2494,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 22.043013618049315
      },
@@ -2382,6 +2513,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 22.27243654924223
      },
@@ -2400,6 +2532,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 22.491646825753037
      },
@@ -2418,6 +2551,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 22.701135834782974
      },
@@ -2436,6 +2570,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 22.90135732165112
      },
@@ -2454,6 +2589,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.092731366969304
      },
@@ -2472,6 +2608,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.275647828114245
      },
@@ -2490,6 +2627,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.45046933268725
      },
@@ -2508,6 +2646,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.617533896091345
      },
@@ -2526,6 +2665,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.777157219433548
      },
@@ -2544,6 +2684,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.929634715858526
      },
@@ -2562,6 +2703,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 24.07524330399741
      },
@@ -2580,6 +2722,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 242.9602381347587,
       "T_lccs": 24.214243000949182
      },
@@ -2598,6 +2741,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 245.00287706040194,
       "T_lccs": 25.314733040678107
      },
@@ -2616,6 +2760,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 245.00287706040194,
       "T_lccs": 25.447544447544374
      },
@@ -2634,6 +2779,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 245.00287706040194,
       "T_lccs": 25.574241147666328
      }
@@ -2654,6 +2800,7 @@
       "T_vorw": 51.87744140625,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 429.78695772036457,
       "T_lccs": 39.11596691079376
      },
@@ -2672,6 +2819,7 @@
       "T_vorw": 50.97802734375,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 426.6157727020452,
       "T_lccs": 42.313609881062234
      },
@@ -2690,6 +2838,7 @@
       "T_vorw": 50.0693359375,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 423.2159903593995,
       "T_lccs": 45.278156859290846
      },
@@ -2708,6 +2857,7 @@
       "T_vorw": 49.1611328125,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 419.5865264061532,
       "T_lccs": 48.01479945602637
      },
@@ -2726,6 +2876,7 @@
       "T_vorw": 48.26220703125,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 415.7225181238963,
       "T_lccs": 50.52468724942321
      },
@@ -2744,6 +2895,7 @@
       "T_vorw": 47.38232421875,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 411.62465318328503,
       "T_lccs": 52.80788445822873
      },
@@ -2762,6 +2914,7 @@
       "T_vorw": 48.2529296875,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 415.6810474986681,
       "T_lccs": 57.1211346041689
      },
@@ -2780,6 +2933,7 @@
       "T_vorw": 46.6826171875,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 408.0973795204231,
       "T_lccs": 58.03872001776722
      },
@@ -2798,6 +2952,7 @@
       "T_vorw": 45.2744140625,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 400.0731155439265,
       "T_lccs": 58.78096701900222
      },
@@ -2816,6 +2971,7 @@
       "T_vorw": 44.03857421875,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 391.6451416403215,
       "T_lccs": 59.31587033516894
      },
@@ -2834,6 +2990,7 @@
       "T_vorw": 42.802734375,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 381.32492398555604,
       "T_lccs": 59.261015198417454
      },
@@ -2852,6 +3009,7 @@
       "T_vorw": 41.75244140625,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 370.57191625147874,
       "T_lccs": 58.87793318746162
      },
@@ -2870,6 +3028,7 @@
       "T_vorw": 40.8759765625,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 360.356814011848,
       "T_lccs": 58.28795585225322
      },
@@ -2888,6 +3047,7 @@
       "T_vorw": 40.05419921875,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 350.4622966704089,
       "T_lccs": 57.389660549570294
      },
@@ -2906,6 +3066,7 @@
       "T_vorw": 39.1884765625,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 340.6709034508506,
       "T_lccs": 56.10574911023906
      },
@@ -2924,6 +3085,7 @@
       "T_vorw": 38.154296875,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 330.77416852373733,
       "T_lccs": 54.370246771671475
      },
@@ -2942,6 +3104,7 @@
       "T_vorw": 36.822265625,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 320.53981144944134,
       "T_lccs": 52.113053538047666
      },
@@ -2960,6 +3123,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 22.90135732165112
      },
@@ -2978,6 +3142,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.092731366969304
      },
@@ -2996,6 +3161,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.275647828114245
      },
@@ -3014,6 +3180,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.45046933268725
      },
@@ -3032,6 +3199,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.617533896091345
      },
@@ -3050,6 +3218,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.777157219433548
      },
@@ -3068,6 +3237,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 23.929634715858526
      },
@@ -3086,6 +3256,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 24.07524330399741
      },
@@ -3104,6 +3275,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 242.9602381347587,
       "T_lccs": 24.214243000949182
      },
@@ -3122,6 +3294,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 245.00287706040194,
       "T_lccs": 25.314733040678107
      },
@@ -3140,6 +3313,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 245.00287706040194,
       "T_lccs": 25.447544447544374
      },
@@ -3158,6 +3332,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": 0,
       "h_lccs": 245.00287706040194,
       "T_lccs": 25.574241147666328
      }
@@ -3181,6 +3356,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 26.01470302466288
      },
@@ -3199,6 +3375,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 26.945576345335212
      },
@@ -3217,6 +3394,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 27.80094055697515
      },
@@ -3235,6 +3413,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 28.592901039322328
      },
@@ -3253,6 +3432,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 29.33043882788155
      },
@@ -3271,6 +3451,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 30.020465597999873
      },
@@ -3289,6 +3470,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 30.668437504250733
      },
@@ -3307,6 +3489,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 31.278758662840005
      },
@@ -3325,6 +3508,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 31.855056164804296
      },
@@ -3343,6 +3527,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 32.400371392356874
      },
@@ -3361,6 +3546,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 32.91729456379437
      },
@@ -3379,6 +3565,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 33.408061461362195
      },
@@ -3397,6 +3584,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 33.87462352132212
      },
@@ -3415,6 +3603,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 34.31870020970405
      },
@@ -3433,6 +3622,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 34.74181852704885
      },
@@ -3451,6 +3641,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 35.14534369559556
      },
@@ -3469,6 +3660,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 35.53050320434863
      },
@@ -3487,6 +3679,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 35.89840609351853
      },
@@ -3505,6 +3698,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 36.25005866541005
      },
@@ -3523,6 +3717,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 36.58637742423281
      },
@@ -3541,6 +3736,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 36.90819989552773
      },
@@ -3559,6 +3755,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 37.2162937574094
      },
@@ -3577,6 +3774,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 37.51136462080683
      },
@@ -3595,6 +3793,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 273.81916497156914,
       "T_lccs": 37.79406271147309
      },
@@ -3613,6 +3812,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 277.516590840013,
       "T_lccs": 39.67607475576733
      },
@@ -3631,6 +3831,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 277.516590840013,
       "T_lccs": 39.95320724725855
      },
@@ -3649,6 +3850,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 277.516590840013,
       "T_lccs": 40.21895645383927
      },
@@ -3667,6 +3869,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 277.516590840013,
       "T_lccs": 40.47384407491336
      },
@@ -3685,6 +3888,7 @@
       "T_vorw": null,
       "T_kuehler": null,
       "p_verdichter": null,
+      "n_stufen": null,
       "h_lccs": 277.516590840013,
       "T_lccs": 40.718355308742616
      }
@@ -3699,12 +3903,13 @@
       "abstand_bar": 12.85865660721457,
       "zweiphasig_im_strang": false,
       "v_max": 11.563822538681693,
-      "w": 39.08593210668511,
-      "q_kuehl": 51.27852289566738,
+      "w": 39.89350615175772,
+      "q_kuehl": 52.08609694073999,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 60.914327127252946,
+      "n_stufen": 1,
       "h_lccs": 461.93376655412084,
       "T_lccs": 54.332306559394794
      },
@@ -3717,12 +3922,13 @@
       "abstand_bar": 10.266039208765157,
       "zweiphasig_im_strang": false,
       "v_max": 10.762526211347609,
-      "w": 41.29616080577699,
-      "q_kuehl": 58.16173061827652,
+      "w": 42.43776812713588,
+      "q_kuehl": 59.30333793963541,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 63.50694452570236,
+      "n_stufen": 1,
       "h_lccs": 457.25209986686343,
       "T_lccs": 55.74010304699925
      },
@@ -3735,12 +3941,13 @@
       "abstand_bar": 9.030600184729508,
       "zweiphasig_im_strang": false,
       "v_max": 10.018358441795916,
-      "w": 43.40849213582595,
-      "q_kuehl": 65.21342598701591,
+      "w": 44.86868335340142,
+      "q_kuehl": 66.67361720459138,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 66.0632131507863,
+      "n_stufen": 1,
       "h_lccs": 452.3252913382888,
       "T_lccs": 57.07936221102341
      },
@@ -3753,12 +3960,13 @@
       "abstand_bar": 9.028930574305491,
       "zweiphasig_im_strang": false,
       "v_max": 9.325691409671963,
-      "w": 45.41134642900596,
-      "q_kuehl": 72.42311039356196,
+      "w": 47.17294285717418,
+      "q_kuehl": 74.18470682173017,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 68.55909746928901,
+      "n_stufen": 1,
       "h_lccs": 447.1163378461287,
       "T_lccs": 58.33691972351073
      },
@@ -3771,12 +3979,13 @@
       "abstand_bar": 9.02662087868714,
       "zweiphasig_im_strang": false,
       "v_max": 8.680658457324855,
-      "w": 47.29872544020128,
-      "q_kuehl": 79.797870858159,
+      "w": 49.34368974603382,
+      "q_kuehl": 81.84283516399154,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 70.97635070591815,
+      "n_stufen": 1,
       "h_lccs": 441.62465452064504,
       "T_lccs": 59.51601681207865
      },
@@ -3789,12 +3998,13 @@
       "abstand_bar": 9.024339224284859,
       "zweiphasig_im_strang": false,
       "v_max": 8.079257821658924,
-      "w": 49.064173342038146,
-      "q_kuehl": 87.34274181137522,
+      "w": 51.373565292315334,
+      "q_kuehl": 89.65213376165241,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 73.29561280850048,
+      "n_stufen": 1,
       "h_lccs": 435.8399344391561,
       "T_lccs": 60.61136160792449
      },
@@ -3807,12 +4017,13 @@
       "abstand_bar": 9.026206461253366,
       "zweiphasig_im_strang": false,
       "v_max": 7.518143204069416,
-      "w": 50.70298049761374,
-      "q_kuehl": 95.06862054787092,
+      "w": 53.257239590752874,
+      "q_kuehl": 97.62287964101012,
       "q_heiz": 0.0,
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 75.49950106173927,
+      "n_stufen": 1,
       "h_lccs": 429.7604147053691,
       "T_lccs": 61.616478478048066
      },
@@ -3831,6 +4042,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 77.5689496409145,
+      "n_stufen": 2,
       "h_lccs": 423.37283242624056,
       "T_lccs": 62.515369751533626
      },
@@ -3849,6 +4061,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 79.48201732285999,
+      "n_stufen": 2,
       "h_lccs": 416.64989721016116,
       "T_lccs": 63.283110192280105
      },
@@ -3867,6 +4080,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 81.23509548578865,
+      "n_stufen": 2,
       "h_lccs": 409.63830540572945,
       "T_lccs": 63.9122583850758
      },
@@ -3885,6 +4099,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 82.81798968840738,
+      "n_stufen": 2,
       "h_lccs": 402.3405282730439,
       "T_lccs": 64.37559855252164
      },
@@ -3903,6 +4118,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 84.23393050182028,
+      "n_stufen": 2,
       "h_lccs": 394.79536401963037,
       "T_lccs": 64.65194341033452
      },
@@ -3921,6 +4137,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 85.50801567508172,
+      "n_stufen": 2,
       "h_lccs": 387.09211227363187,
       "T_lccs": 64.72900646040978
      },
@@ -3939,6 +4156,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 86.65960866625797,
+      "n_stufen": 2,
       "h_lccs": 379.26603996706757,
       "T_lccs": 64.57873552112488
      },
@@ -3957,6 +4175,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 87.73122741482406,
+      "n_stufen": 2,
       "h_lccs": 371.39525467829,
       "T_lccs": 64.18779623651528
      },
@@ -3975,6 +4194,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 88.79935108867019,
+      "n_stufen": 2,
       "h_lccs": 363.62651354384957,
       "T_lccs": 63.5717176835966
      },
@@ -3993,6 +4213,7 @@
       "T_vorw": null,
       "T_kuehler": 40.0,
       "p_verdichter": 89.9163871446493,
+      "n_stufen": 2,
       "h_lccs": 356.01235275347545,
       "T_lccs": 62.73531288838035
      },
@@ -4011,6 +4232,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 273.81916497156914,
       "T_lccs": 35.89840609351853
      },
@@ -4029,6 +4251,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 273.81916497156914,
       "T_lccs": 36.25005866541005
      },
@@ -4047,6 +4270,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 273.81916497156914,
       "T_lccs": 36.58637742423281
      },
@@ -4065,6 +4289,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 273.81916497156914,
       "T_lccs": 36.90819989552773
      },
@@ -4083,6 +4308,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 273.81916497156914,
       "T_lccs": 37.2162937574094
      },
@@ -4101,6 +4327,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 273.81916497156914,
       "T_lccs": 37.51136462080683
      },
@@ -4119,6 +4346,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 273.81916497156914,
       "T_lccs": 37.79406271147309
      },
@@ -4137,6 +4365,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 277.516590840013,
       "T_lccs": 39.67607475576733
      },
@@ -4155,6 +4384,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 277.516590840013,
       "T_lccs": 39.95320724725855
      },
@@ -4173,6 +4403,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 277.516590840013,
       "T_lccs": 40.21895645383927
      },
@@ -4191,6 +4422,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 277.516590840013,
       "T_lccs": 40.47384407491336
      },
@@ -4209,6 +4441,7 @@
       "T_vorw": null,
       "T_kuehler": 26.0,
       "p_verdichter": 91.0,
+      "n_stufen": 2,
       "h_lccs": 277.516590840013,
       "T_lccs": 40.718355308742616
      }
@@ -4251,8 +4484,8 @@
      "m_voll": 496163.3939182383,
      "energie_MWh": {
       "heiz": 0.0,
-      "antrieb": 5471.352931639718,
-      "kuehl": 13896.196605894991
+      "antrieb": 5539.534997093967,
+      "kuehl": 13964.378671349263
      }
     },
     "alt": {
@@ -4301,8 +4534,8 @@
      "m_voll": 479027.89173920866,
      "energie_MWh": {
       "heiz": 0.0,
-      "antrieb": 5274.314669252619,
-      "kuehl": 14911.422120282064
+      "antrieb": 5315.690252680603,
+      "kuehl": 14952.797703710039
      }
     },
     "alt": {

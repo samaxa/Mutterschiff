@@ -1,12 +1,16 @@
 {
- "stand": "18.11.2026",
+ "stand": "27.11.2026",
  "auslegungsfall": "gem_max",
  "rate": "50.000 Nm³/h",
  "zyklus": "S2|50.000 Nm³/h|Stillstand 21,67 d (Q-028)",
- "oge_rueckgabe": {
+ "rueckgabe": {
   "H2O_ppm": 30.0,
-  "H2S_ppm": 0.5,
-  "p_min": 91.0
+  "H2S_ppm": 5.0,
+  "S_ges_ppm": 20.0,
+  "O2_ppm": 40.0,
+  "NOx_ppm": 5.0,
+  "p_min": 91.0,
+  "quelle": "H2O nach Abstimmung mit OGE (16.09.2026); übrige Spurenstoffe Porthos Q-096; p_min nach OGE"
  },
  "annahmen": {
   "faelle": {
@@ -94,10 +98,10 @@
     "oel_kg": 0.135,
     "h2s_mikro_ppm": 0.0,
     "ch4_mikro_ppm": 0.0,
-    "h2s_feed_ppm": 0.0,
-    "cos_feed_ppm": 0.0,
-    "o2_feed_ppm": 0.0,
-    "nox_feed_ppm": 0.0
+    "h2s_feed_ppm": 5.0,
+    "cos_feed_ppm": 15.0,
+    "o2_feed_ppm": 40.0,
+    "nox_feed_ppm": 5.0
    },
    "max": {
     "a_w_voll": 1.0,
@@ -245,59 +249,59 @@
   },
   "gem_min": {
    "feucht": {
-    "CO2": 0.9436588838690855,
-    "Nitrogen": 0.02384323243324158,
-    "Argon": 0.009933201604481811,
-    "Methane": 0.01096562404208199,
-    "Ethane": 3.22598407749249e-05,
-    "Propane": 1.2903936309969963e-06,
-    "n-Butane": 7.527296180815812e-07,
-    "n-Pentane": 1.0753280258308303e-07,
-    "n-Hexane": 1.0753280258308303e-07,
-    "Hydrogen": 0.0049666008022409055,
-    "CarbonMonoxide": 0.000993320160448181,
-    "HydrogenSulfide": 0.0,
-    "CarbonylSulfide": 0.0,
-    "Oxygen": 0.0,
-    "NOx": 0.0,
-    "Diesel (C10-C20)": 2.6874102240408096e-08,
+    "CO2": 0.9435976163447792,
+    "Nitrogen": 0.023841684399468346,
+    "Argon": 0.009932556686406914,
+    "Methane": 0.010964912093464733,
+    "Ethane": 3.225774628865176e-05,
+    "Propane": 1.2903098515460705e-06,
+    "n-Butane": 7.526807467352079e-07,
+    "n-Pentane": 1.0752582096217253e-07,
+    "n-Hexane": 1.0752582096217253e-07,
+    "Hydrogen": 0.004966278343203457,
+    "CarbonMonoxide": 0.0009932556686406916,
+    "HydrogenSulfide": 4.966278343203457e-06,
+    "CarbonylSulfide": 1.489883502961037e-05,
+    "Oxygen": 3.973022674562766e-05,
+    "NOx": 4.966278343203457e-06,
+    "Diesel (C10-C20)": 2.6872357425898987e-08,
     "Verdichteroel": 0.0,
     "Water": 0.005604592184688726
    },
    "trocken": {
-    "CO2": 0.9489775158377952,
-    "Nitrogen": 0.023977617199203695,
-    "Argon": 0.00998918692344434,
-    "Methane": 0.011027428280439757,
-    "Ethane": 3.244166306620405e-05,
-    "Propane": 1.2976665226481623e-06,
-    "n-Butane": 7.569721382114281e-07,
-    "n-Pentane": 1.0813887688734686e-07,
-    "n-Hexane": 1.0813887688734686e-07,
-    "Hydrogen": 0.00499459346172217,
-    "CarbonMonoxide": 0.000998918692344434,
-    "HydrogenSulfide": 0.0,
-    "CarbonylSulfide": 0.0,
-    "Oxygen": 0.0,
-    "NOx": 0.0,
-    "Diesel (C10-C20)": 2.702556953621754e-08,
+    "CO2": 0.9489159029986522,
+    "Nitrogen": 0.023976060440432417,
+    "Argon": 0.009988538370494652,
+    "Methane": 0.01102671231915146,
+    "Ethane": 3.243955677502784e-05,
+    "Propane": 1.2975822710011139e-06,
+    "n-Butane": 7.569229914173166e-07,
+    "n-Pentane": 1.0813185591675949e-07,
+    "n-Hexane": 1.0813185591675949e-07,
+    "Hydrogen": 0.004994269185247326,
+    "CarbonMonoxide": 0.0009988538370494654,
+    "HydrogenSulfide": 4.994269185247326e-06,
+    "CarbonylSulfide": 1.4982807555741977e-05,
+    "Oxygen": 3.995415348197861e-05,
+    "NOx": 4.994269185247326e-06,
+    "Diesel (C10-C20)": 2.7023814887618608e-08,
     "Verdichteroel": 0.0
    },
    "trocken_coolprop": {
-    "CO2": 0.9489775414844537,
-    "Nitrogen": 0.023977617847212473,
-    "Argon": 0.009989187193407812,
-    "Methane": 0.011027428578462294,
-    "Ethane": 3.24416639429585e-05,
-    "Propane": 1.29766655771834e-06,
-    "n-Butane": 7.569721586690318e-07,
-    "n-Pentane": 1.0813887980986167e-07,
-    "n-Hexane": 1.0813887980986167e-07,
-    "Hydrogen": 0.004994593596703906,
-    "CarbonMonoxide": 0.0009989187193407813,
-    "HydrogenSulfide": 0.0,
-    "CarbonylSulfide": 0.0,
-    "Oxygen": 0.0
+    "CO2": 0.9489206678073593,
+    "Nitrogen": 0.023976180831861402,
+    "Argon": 0.009988588526124302,
+    "Methane": 0.011026767687782867,
+    "Ethane": 3.243971966436513e-05,
+    "Propane": 1.2975887865746052e-06,
+    "n-Butane": 7.569267921685197e-07,
+    "n-Pentane": 1.081323988812171e-07,
+    "n-Hexane": 1.081323988812171e-07,
+    "Hydrogen": 0.004994294263062151,
+    "CarbonMonoxide": 0.0009988588526124301,
+    "HydrogenSulfide": 4.99429426306215e-06,
+    "CarbonylSulfide": 1.498288278918645e-05,
+    "Oxygen": 3.99543541044972e-05
    }
   },
   "gem_max": {
@@ -569,59 +573,59 @@
   },
   "gem_min_ab_2_zyklus": {
    "feucht": {
-    "CO2": 0.9446756118665132,
-    "Nitrogen": 0.02386548914189086,
-    "Argon": 0.009943953809121192,
-    "Methane": 0.009943953809121192,
+    "CO2": 0.9446142119443979,
+    "Nitrogen": 0.02386393798596374,
+    "Argon": 0.009943307494151558,
+    "Methane": 0.009943307494151558,
     "Ethane": 0.0,
     "Propane": 0.0,
     "n-Butane": 0.0,
     "n-Pentane": 0.0,
     "n-Hexane": 0.0,
-    "Hydrogen": 0.004971976904560596,
-    "CarbonMonoxide": 0.0009943953809121195,
-    "HydrogenSulfide": 0.0,
-    "CarbonylSulfide": 0.0,
-    "Oxygen": 0.0,
-    "NOx": 0.0,
-    "Diesel (C10-C20)": 2.6903192140955187e-08,
+    "Hydrogen": 0.004971653747075779,
+    "CarbonMonoxide": 0.0009943307494151559,
+    "HydrogenSulfide": 4.971653747075778e-06,
+    "CarbonylSulfide": 1.4914961241227335e-05,
+    "Oxygen": 3.977322997660623e-05,
+    "NOx": 4.971653747075778e-06,
+    "Diesel (C10-C20)": 2.6901443547171924e-08,
     "Verdichteroel": 0.0,
     "Water": 0.005604592184688726
    },
    "trocken": {
-    "CO2": 0.9499999742979177,
-    "Nitrogen": 0.02399999935068424,
-    "Argon": 0.009999999729451767,
-    "Methane": 0.009999999729451767,
+    "CO2": 0.9499382283147477,
+    "Nitrogen": 0.02399843945216205,
+    "Argon": 0.009999349771734188,
+    "Methane": 0.009999349771734188,
     "Ethane": 0.0,
     "Propane": 0.0,
     "n-Butane": 0.0,
     "n-Pentane": 0.0,
     "n-Hexane": 0.0,
-    "Hydrogen": 0.0049999998647258835,
-    "CarbonMonoxide": 0.0009999999729451768,
-    "HydrogenSulfide": 0.0,
-    "CarbonylSulfide": 0.0,
-    "Oxygen": 0.0,
-    "NOx": 0.0,
-    "Diesel (C10-C20)": 2.7054823392700045e-08,
+    "Hydrogen": 0.004999674885867094,
+    "CarbonMonoxide": 0.0009999349771734189,
+    "HydrogenSulfide": 4.999674885867093e-06,
+    "CarbonylSulfide": 1.499902465760128e-05,
+    "Oxygen": 3.9997399086936746e-05,
+    "NOx": 4.999674885867093e-06,
+    "Diesel (C10-C20)": 2.7053064943526287e-08,
     "Verdichteroel": 0.0
    },
    "trocken_coolprop": {
-    "CO2": 0.9500000000000001,
-    "Nitrogen": 0.024000000000000004,
-    "Argon": 0.010000000000000002,
-    "Methane": 0.010000000000000002,
+    "CO2": 0.9499430034197949,
+    "Nitrogen": 0.02399856008639482,
+    "Argon": 0.009999400035997842,
+    "Methane": 0.009999400035997842,
     "Ethane": 0.0,
     "Propane": 0.0,
     "n-Butane": 0.0,
     "n-Pentane": 0.0,
     "n-Hexane": 0.0,
-    "Hydrogen": 0.005000000000000001,
-    "CarbonMonoxide": 0.0010000000000000002,
-    "HydrogenSulfide": 0.0,
-    "CarbonylSulfide": 0.0,
-    "Oxygen": 0.0
+    "Hydrogen": 0.004999700017998921,
+    "CarbonMonoxide": 0.0009999400035997843,
+    "HydrogenSulfide": 4.9997000179989205e-06,
+    "CarbonylSulfide": 1.499910005399676e-05,
+    "Oxygen": 3.9997600143991364e-05
    }
   }
  },
@@ -645,10 +649,10 @@
     "oel_kg": 0.135,
     "h2s_mikro_ppm": 0.0,
     "ch4_mikro_ppm": 0.0,
-    "h2s_feed_ppm": 0.0,
-    "cos_feed_ppm": 0.0,
-    "o2_feed_ppm": 0.0,
-    "nox_feed_ppm": 0.0
+    "h2s_feed_ppm": 5.0,
+    "cos_feed_ppm": 15.0,
+    "o2_feed_ppm": 40.0,
+    "nox_feed_ppm": 5.0
    },
    "voll": [
     225.94860339016464,
@@ -813,7 +817,8 @@
     "H2O_entfernen_ppm": 5581.971628164053,
     "H2O_entfernen_kg_h": 225.58865931439624,
     "H2S_entfernen_ppm": 0.0,
-    "Schwefel_gesamt_ppm": 0.0
+    "Schwefel_gesamt_ppm": 0.0,
+    "Schwefel_gesamt_entfernen_ppm": 0.0
    }
   },
   "rein_max": {
@@ -1002,8 +1007,9 @@
    "rueckgabe": {
     "H2O_entfernen_ppm": 7452.628837552071,
     "H2O_entfernen_kg_h": 301.7566861028861,
-    "H2S_entfernen_ppm": 9.404730853437744,
-    "Schwefel_gesamt_ppm": 9.904730853437744
+    "H2S_entfernen_ppm": 4.904730853437744,
+    "Schwefel_gesamt_ppm": 9.904730853437744,
+    "Schwefel_gesamt_entfernen_ppm": 0.0
    }
   },
   "gem_min": {
@@ -1025,10 +1031,10 @@
     "oel_kg": 0.135,
     "h2s_mikro_ppm": 0.0,
     "ch4_mikro_ppm": 0.0,
-    "h2s_feed_ppm": 0.0,
-    "cos_feed_ppm": 0.0,
-    "o2_feed_ppm": 0.0,
-    "nox_feed_ppm": 0.0
+    "h2s_feed_ppm": 5.0,
+    "cos_feed_ppm": 15.0,
+    "o2_feed_ppm": 40.0,
+    "nox_feed_ppm": 5.0
    },
    "voll": [
     224.70208507374608,
@@ -1056,10 +1062,10 @@
     "Resterdgas_N2_CO2": 8.335706984102174,
     "CH4_mikrobiell": 0.0,
     "H2S_mikrobiell": 0.0,
-    "H2S_Anlieferung": 0.0,
-    "COS_Anlieferung": 0.0,
-    "O2_Anlieferung": 0.0,
-    "NOx_Anlieferung": 0.0,
+    "H2S_Anlieferung": 5.0,
+    "COS_Anlieferung": 14.999999999999998,
+    "O2_Anlieferung": 40.0,
+    "NOx_Anlieferung": 5.0,
     "Diesel": 0.027054824124663528,
     "Verdichteroel": 0.0
    },
@@ -1068,7 +1074,7 @@
     "Diesel_C6_C10_Porthos": 0.00010821929649865411,
     "Resterdgas_C6plus_obere_Schranke": 0.10825593485846978
    },
-   "nicht_kondensierbar_mol_prozent": 5.098774455715439,
+   "nicht_kondensierbar_mol_prozent": 5.10243883058573,
    "co2_restsole": {
     "anteil_sole": 0.01,
     "t_reines_wasser": 375.92070987073413,
@@ -1145,7 +1151,8 @@
     "H2O_entfernen_ppm": 5574.592184688727,
     "H2O_entfernen_kg_h": 225.288756107381,
     "H2S_entfernen_ppm": 0.0,
-    "Schwefel_gesamt_ppm": 0.0
+    "Schwefel_gesamt_ppm": 19.86511337281383,
+    "Schwefel_gesamt_entfernen_ppm": 0.0
    }
   },
   "gem_max": {
@@ -1286,8 +1293,9 @@
    "rueckgabe": {
     "H2O_entfernen_ppm": 7442.789579584969,
     "H2O_entfernen_kg_h": 301.3553074184445,
-    "H2S_entfernen_ppm": 14.356847490464553,
-    "Schwefel_gesamt_ppm": 29.713694980929105
+    "H2S_entfernen_ppm": 9.856847490464553,
+    "Schwefel_gesamt_ppm": 29.713694980929105,
+    "Schwefel_gesamt_entfernen_ppm": 9.713694980929105
    }
   },
   "gem_max_ohne_stillstand": {
@@ -1428,8 +1436,9 @@
    "rueckgabe": {
     "H2O_entfernen_ppm": 8725.986479707579,
     "H2O_entfernen_kg_h": 353.76876367571595,
-    "H2S_entfernen_ppm": 14.337639693997913,
-    "Schwefel_gesamt_ppm": 29.675279387995825
+    "H2S_entfernen_ppm": 9.837639693997913,
+    "Schwefel_gesamt_ppm": 29.675279387995825,
+    "Schwefel_gesamt_entfernen_ppm": 9.675279387995825
    }
   },
   "gem_max_ab_2_zyklus": {
@@ -1570,8 +1579,9 @@
    "rueckgabe": {
     "H2O_entfernen_ppm": 7442.789579584969,
     "H2O_entfernen_kg_h": 301.3553074184445,
-    "H2S_entfernen_ppm": 14.38901350003193,
-    "Schwefel_gesamt_ppm": 29.77802700006386
+    "H2S_entfernen_ppm": 9.88901350003193,
+    "Schwefel_gesamt_ppm": 29.77802700006386,
+    "Schwefel_gesamt_entfernen_ppm": 9.778027000063862
    }
   },
   "rein_min_ab_2_zyklus": {
@@ -1593,10 +1603,10 @@
     "oel_kg": 0.135,
     "h2s_mikro_ppm": 0.0,
     "ch4_mikro_ppm": 0.0,
-    "h2s_feed_ppm": 0.0,
-    "cos_feed_ppm": 0.0,
-    "o2_feed_ppm": 0.0,
-    "nox_feed_ppm": 0.0
+    "h2s_feed_ppm": 5.0,
+    "cos_feed_ppm": 15.0,
+    "o2_feed_ppm": 40.0,
+    "nox_feed_ppm": 5.0
    },
    "voll": [
     225.94860339016464,
@@ -1761,7 +1771,8 @@
     "H2O_entfernen_ppm": 5581.971628164053,
     "H2O_entfernen_kg_h": 225.58865931439624,
     "H2S_entfernen_ppm": 0.0,
-    "Schwefel_gesamt_ppm": 0.0
+    "Schwefel_gesamt_ppm": 0.0,
+    "Schwefel_gesamt_entfernen_ppm": 0.0
    }
   },
   "rein_max_ab_2_zyklus": {
@@ -1950,8 +1961,9 @@
    "rueckgabe": {
     "H2O_entfernen_ppm": 7452.628837552071,
     "H2O_entfernen_kg_h": 301.7566861028861,
-    "H2S_entfernen_ppm": 9.425067222620672,
-    "Schwefel_gesamt_ppm": 9.925067222620672
+    "H2S_entfernen_ppm": 4.925067222620672,
+    "Schwefel_gesamt_ppm": 9.925067222620672,
+    "Schwefel_gesamt_entfernen_ppm": 0.0
    }
   },
   "gem_min_ab_2_zyklus": {
@@ -1973,10 +1985,10 @@
     "oel_kg": 0.135,
     "h2s_mikro_ppm": 0.0,
     "ch4_mikro_ppm": 0.0,
-    "h2s_feed_ppm": 0.0,
-    "cos_feed_ppm": 0.0,
-    "o2_feed_ppm": 0.0,
-    "nox_feed_ppm": 0.0
+    "h2s_feed_ppm": 5.0,
+    "cos_feed_ppm": 15.0,
+    "o2_feed_ppm": 40.0,
+    "nox_feed_ppm": 5.0
    },
    "voll": [
     224.70208507374608,
@@ -2004,10 +2016,10 @@
     "Resterdgas_N2_CO2": 0.0,
     "CH4_mikrobiell": 0.0,
     "H2S_mikrobiell": 0.0,
-    "H2S_Anlieferung": 0.0,
-    "COS_Anlieferung": 0.0,
-    "O2_Anlieferung": 0.0,
-    "NOx_Anlieferung": 0.0,
+    "H2S_Anlieferung": 5.0,
+    "COS_Anlieferung": 14.999999999999998,
+    "O2_Anlieferung": 40.0,
+    "NOx_Anlieferung": 5.0,
     "Diesel": 0.027054824124663528,
     "Verdichteroel": 0.0
    },
@@ -2016,7 +2028,7 @@
     "Diesel_C6_C10_Porthos": 0.00010821929649865411,
     "Resterdgas_C6plus_obere_Schranke": 0.0
    },
-   "nicht_kondensierbar_mol_prozent": 4.999999864725884,
+   "nicht_kondensierbar_mol_prozent": 5.003674625775788,
    "co2_restsole": {
     "anteil_sole": 0.01,
     "t_reines_wasser": 375.92070987073413,
@@ -2093,7 +2105,8 @@
     "H2O_entfernen_ppm": 5574.592184688727,
     "H2O_entfernen_kg_h": 225.288756107381,
     "H2S_entfernen_ppm": 0.0,
-    "Schwefel_gesamt_ppm": 0.0
+    "Schwefel_gesamt_ppm": 19.886614988303112,
+    "Schwefel_gesamt_entfernen_ppm": 0.0
    }
   }
  }

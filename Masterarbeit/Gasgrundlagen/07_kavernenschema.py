@@ -197,7 +197,7 @@ a1.text(-12, Z_LCCS - 12, r"$p_\mathrm{LCCS}$" + f" = {de(KAV.p_min, 0)} bis {de
 a1.set_xlim(-100, 100)
 a1.set_ylim(Y_UNTEN, Y_OBEN)
 a1.set_xticks([])
-a1.set_ylabel("Teufe in m")
+a1.set_ylabel("Teufe [m]")
 a1.set_yticks(np.arange(0, 1600, 200))
 a1.set_title("Kaverne und Bohrung", fontsize=10)
 for sp in ("top", "right"):
@@ -229,7 +229,7 @@ for p0, p1, txt in ((0.0, KAV.p_min, "Kissengas"), (KAV.p_min, KAV.p_max, "Arbei
 for p, txt, col in ((p_geb_lccs, de(p_geb_lccs, 0), "#6B5B45"), (F_MAX * p_geb_lccs, de(F_MAX * p_geb_lccs, 0), "#C0392B")):
     a2.text(p + 8, Z_LCCS - 14, txt, fontsize=7.5, ha="left", va="bottom", color=col, zorder=6)
 a2.set_xlim(0, 340)
-a2.set_xlabel("Druck in bar")
+a2.set_xlabel("Druck [bar]")
 a2.set_title("Druckgrenzen über der Teufe", fontsize=10)
 a2.grid(alpha=0.3)
 a2.legend(loc="upper right", fontsize=7, framealpha=0.95, handlelength=2.2, borderpad=0.5)

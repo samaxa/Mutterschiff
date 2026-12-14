@@ -39,8 +39,9 @@ Bandbreite (Besprechung K. Vosbeck 15.10.2026). Seite = "Seite x von 56" in Q-08
                        (S2 Min: 0,135 kg)
   H₂S mikrobiell       0 (Bildung gehemmt)            10 ppm                          Q-089 Abschn. 6.4.2; Q-126, Q-128
   CH₄ mikrobiell       0                              50 ppm, verbraucht 4 H₂ (Gem.)  Q-089 Abschn. 6.4.3, Tab. 20
-  H₂S/COS Anlieferung  0                              5 / 15 ppm (nur Gemisch)        Q-096 (Porthos, Schwefel 20 ppm)
-  O₂/NOx Anlieferung   0                              40 / 5 ppm (nur Gemisch)        Q-096 (Porthos)
+  H₂S/COS Anlieferung  5 / 15 ppm (nur Gemisch)       5 / 15 ppm (nur Gemisch)        Q-096 (Porthos, Schwefel 20 ppm)
+  O₂/NOx Anlieferung   40 / 5 ppm (nur Gemisch)       40 / 5 ppm (nur Gemisch)        Q-096 (Porthos)
+                       (seit 27.11.2026 Anlieferung im Min- und Max-Fall gleich)
   CO₂ in der Restsole  nur Information (1 % Sole), geht nicht in die Zusammensetzung   Q-003, Q-136, Q-137
 
 Übertrag auf CO₂ (warum sich die Mengen gegenüber H₂ ändern):
@@ -50,13 +51,16 @@ Bandbreite (Besprechung K. Vosbeck 15.10.2026). Seite = "Seite x von 56" in Q-08
                 (Q-003 Kap. 8.2.2.1) -> Restblanket und Verdichteröl lösen sich vollständig.
   Resterdgas    gleiches Fingervolumen wie Q-089, aber dichtes CO₂ enthält je m³ etwa
                 2,5-mal so viele Mole wie H₂ -> kleinerer Anteil. Zusammensetzung als
-                Erdgas H statt reinem Methan: C₂+ (bis C6+) fürs KW-Taupunkt-Thema.
+                Erdgas H statt reinem Methan: C₂+ (bis C6+) als Größenordnung; Q-140 ist laut
+                Fußnote nicht für den KW-Taupunkt oder technische Auslegung gedacht.
   Mikrobiologie im Gemisch nur 0,5 % H₂ als Nahrung, in reinem CO₂ keiner; saure (pH ≈ 3,
                 Q-127) und gesättigte Sole bremsen die Mikroben, schließen sie aber nicht
                 aus (Q-126 S. 12, Q-128). Max-Fall: Werte aus Q-089 als Worst Case.
 
-Randbedingung Rückgabe ins Netz (OGE-Austausch 16.09.2026, Notizen S. Maxara):
-  H₂O ≤ 30 ppm, H₂S < 0,5 ppm, mindestens 91 bar; Glykoltrocknung und Aminwäsche
+Randbedingung Rückgabe ins Netz (Stand 27.11.2026): mindestens Anlieferqualität. Wasser
+  H₂O ≤ 30 ppm nach Abstimmung mit OGE (16.09.2026); übrige Spurenstoffe nach Porthos (Q-096):
+  H₂S ≤ 5 ppm, Schwefel gesamt ≤ 20 ppm, O₂ ≤ 40 ppm, NOx ≤ 5 ppm; mindestens 91 bar (OGE).
+  Glykoltrocknung und Aminwäsche
   ausgeschlossen -> Adsorption (TSA) und H₂S-Entfernung im Ausspeicherpfad (HYSYS).
 
 CoolProp: Für Carbonylsulfid (COS) fehlen in CoolProp die Wechselwirkungsparameter mit

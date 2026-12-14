@@ -35,6 +35,8 @@ Stand 09.11.2026 - Betriebsstrategie beim Einspeichern (einspeisen_strategie, Sc
   * S2: Es wird nur so weit verdichtet, wie der Kopf braucht, und gasförmig eingespeist
     (Nachkühler 40 °C wie Zwischenkühler). Erst wenn das nicht mehr reicht (über 91 bar oder
     über 95 °C je Stufe), läuft Pfad B (91 bar, Kühler 26 °C, Pumpe bzw. Drossel).
+  * S2 gasförmig (Stand 14.12.2026): eine Verdichterstufe, solange sie unter 95 °C bleibt (bis rund
+    76 bar Kopfdruck), darüber zwei Stufen mit Zwischendruck 55 bar und Zwischenkühlung auf 40 °C.
   * kavernenzyklus akzeptiert dafür h_ein auch als Funktion des LCCS-Drucks.
 
 Annahmen                Wert                    Quelle (Fundstelle)
@@ -610,17 +612,20 @@ def einspeisen_strategie(med, kav, p_lccs, szen, m_dot, h_auslegung, n=150):
        vorgewärmt (kleinste Temperatur, bei der der Kopf 3 bar Abstand zur Siedelinie hat
        und nicht mehr als den Lieferdruck braucht).
     S2 (30 bar / 15 °C gasförmig): erst gasförmig, nur so weit verdichtet wie nötig
-       (Nachkühler 40 °C, keine Pumpe, keine Drossel). Geht das nicht (Kopf über 91 bar,
+       (Nachkühler 40 °C, keine Pumpe, keine Drossel). Eine Stufe, solange sie unter 95 °C bleibt
+       (bis rund 76 bar Kopfdruck), sonst zwei Stufen mit Zwischendruck 55 bar (Stand 14.12.2026;
+       vorher immer zwei Stufen ab 55 bar, das ergab bei leerer Kaverne eine zweite Stufe mit
+       Druckverhältnis 1,04). Geht das nicht (Kopf über 91 bar,
        Stufe über 95 °C), Pfad B: 91 bar, Kühler 26 °C, dann Pumpe oder Drossel; ist der Kopf
        nach der Drossel nicht einphasig, wird weniger tief gekühlt.
     Rückgabe: art, kopf (p, T, q, ...), h_kopf, h_lccs, w [kJ/kg Antrieb], q_kuehl [kJ/kg],
-    q_heiz [kJ/kg], T_vorw bzw. T_kuehler, p_verdichter.
+    q_heiz [kJ/kg], T_vorw bzw. T_kuehler, p_verdichter, n_stufen (Verdichterstufen, 0 bei S1).
     """
     if med.ist_gemisch:
         raise NotImplementedError("Betriebsstrategie nur für reines CO₂ (Kaverne rein)")
     st = med.stoff
     erg = dict(p_lccs=p_lccs, szenario=szen, w=0.0, q_kuehl=0.0, q_heiz=0.0,
-               T_vorw=None, T_kuehler=None, p_verdichter=None)
+               T_vorw=None, T_kuehler=None, p_verdichter=None, n_stufen=0)
     kopf = lambda h: kopf_einspeisen(med, kav, p_lccs, h, m_dot, n=n)[1]
 
     if szen == "S1":
@@ -655,8 +660,8 @@ def einspeisen_strategie(med, kav, p_lccs, szen, m_dot, h_auslegung, n=150):
             p = 0.5 * (p + k["p"])
         gas_ok = konv and kopf_einphasig(k) and eb.p_S2 < p <= eb.P_UEK
         if gas_ok:
-            if p <= eb.P_ZW:
-                V1 = eb.stufe(st, eb.p_S2, eb.T_S2, p, eb.eta_V1)
+            V1 = eb.stufe(st, eb.p_S2, eb.T_S2, p, eb.eta_V1)
+            if V1["T2"] <= eb.T_MAX_STUFE and V1["Z1"] >= eb.Z_MIN:    # eine Stufe reicht
                 stufen, q = [V1], 0.0
             else:
                 _, V1, ZK, V2 = eb.zweistufig(st, p, p_zw=eb.P_ZW, T_zk=eb.T_ZK)
@@ -664,13 +669,14 @@ def einspeisen_strategie(med, kav, p_lccs, szen, m_dot, h_auslegung, n=150):
             gas_ok = max(s_["T2"] for s_ in stufen) <= eb.T_MAX_STUFE
         if gas_ok:
             h = med.h(p, T_NACHKUEHLER)
-            erg.update(art="gasförmig (nur verdichten)", p_verdichter=p, h_kopf=h,
+            erg.update(art="gasförmig (nur verdichten)", p_verdichter=p, h_kopf=h, n_stufen=len(stufen),
                        w=sum(s_["w"] for s_ in stufen), q_kuehl=q + stufen[-1]["h2"] - h,
                        T_kuehler=T_NACHKUEHLER)
         else:
             # b) Pfad B wie bisher
             _, V1, ZK, V2 = eb.zweistufig(st, eb.P_UEK, p_zw=eb.P_ZW, T_zk=eb.T_ZK)
             w_v, h_v2 = V1["w"] + V2["w"], V2["h2"]
+            erg["n_stufen"] = 2
             h26 = med.h(eb.P_UEK, eb.T_K)
             k = kopf(h26)
             if k["p"] > eb.P_UEK:

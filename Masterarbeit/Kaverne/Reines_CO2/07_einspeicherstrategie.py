@@ -2,7 +2,7 @@
 """
 Kaverne Schritt 07 (reines CO₂) - Betriebsstrategie beim Einspeichern
 ============================================================================
-Stand 09.11.2026. Frage: Was passiert am Kopf, solange der Lieferdruck reicht und keine
+Stand 09.11.2026, aktualisiert 14.12.2026 (S2 gasförmig einstufig bis rund 76 bar Kopfdruck). Frage: Was passiert am Kopf, solange der Lieferdruck reicht und keine
 Pumpe läuft (Überströmen), und wie hält man den Kopf dabei einphasig?
 
 Bisher (Schritt 04, kb.einspeisen_geregelt): S1 und S2 kommen immer mit dem Lieferzustand
@@ -13,7 +13,9 @@ Neu (kb.einspeisen_strategie):
   S1  Überströmen über das Regelventil; ist der Kopf danach nicht einphasig (3 bar Abstand
       zur Siedelinie), wird bei 91 bar vorgewärmt, gerade so weit wie nötig.
   S2  nur so weit verdichten, wie der Kopf braucht, und gasförmig einspeisen (Nachkühler
-      40 °C). Erst wenn das nicht mehr geht, Pfad B (91 bar, Kühler 26 °C, Pumpe/Drossel).
+      40 °C). Eine Stufe, solange sie unter 95 °C bleibt (bis rund 76 bar Kopfdruck), darüber
+      zwei Stufen mit Zwischendruck 55 bar. Erst wenn das nicht mehr geht, Pfad B (91 bar,
+      Kühler 26 °C, Pumpe/Drossel).
 
 Das Skript rechnet
   1) für beide Raten und Szenarien über den Kavernendruck an der LCCS (70-210 bar) den
@@ -70,7 +72,7 @@ def kurz(e):
                 zweiphasig_im_strang=k["zweiphasig_im_strang"], v_max=k["v_max"],
                 w=e["w"], q_kuehl=e["q_kuehl"], q_heiz=e["q_heiz"], T_vorw=e.get("T_vorw"),
                 T_kuehler=e.get("T_kuehler"), p_verdichter=e.get("p_verdichter"),
-                h_lccs=e["h_lccs"], T_lccs=e["T_lccs"])
+                n_stufen=e.get("n_stufen"), h_lccs=e["h_lccs"], T_lccs=e["T_lccs"])
 
 
 # ---- 1) Kopfzustand und Energie über dem Kavernendruck -----------------------------------------
@@ -317,9 +319,9 @@ fig.savefig(ORDNER / "abb_K07_einspeicherstrategie.png", bbox_inches="tight")
 plt.close(fig)
 
 kb.speichere_json(ORDNER, "einspeicherstrategie.json", dict(
-    erzeugt_von="07_einspeicherstrategie.py", stand="09.11.2026",
+    erzeugt_von="07_einspeicherstrategie.py", stand="14.12.2026",
     regeln=dict(mindestabstand_bar=eb.U_PG, T_nachkuehler=kb.T_NACHKUEHLER, p_verdichter_max=eb.P_UEK,
-                T_stufe_max=eb.T_MAX_STUFE),
+                T_stufe_max=eb.T_MAX_STUFE, p_zwischen=eb.P_ZW),
     tabelle=tab, zyklus=zyklus,
     erklaerbild=dict(p_lccs=pl0, A_unten=A[-1][1], m_offen=m_offen, v_offen=v_offen,
                      B=dict(p=kB["p"], T=kB["T"], q=kB["q"]),

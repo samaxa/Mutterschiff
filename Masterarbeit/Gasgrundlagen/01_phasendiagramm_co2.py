@@ -86,53 +86,62 @@ def flaechen(ax):
                                fc=C_SUP, ec="none", zorder=0))
 
 
-fig, ax = plt.subplots(figsize=(7.4, 5.6))
-# Schriftgrößen für den Druck bei 0,8 Textbreite (mindestens rund 7 pt im PDF)
-flaechen(ax)
-ax.plot(T_sub, p_sub, color="#333333", lw=1.4, zorder=3, label="Sublimationslinie")
-ax.plot(T_mel, p_mel, color=COL_FEST, lw=1.4, zorder=3, label="Schmelzlinie")
-ax.plot(T_s, p_s, color=COL_REIN, lw=2.0, zorder=3, label="Siedelinie")
-ax.plot(T_pk, p_pk, color=COL_SUP, lw=1.4, ls=":", zorder=3,
-        label="pseudokritische Linie ($c_p$-Maximum)")
-ax.plot(T_krit, p_krit, "o", color=COL_REIN, ms=8, zorder=5, mec="white", mew=1.5)
-ax.plot(T_tr, p_tr, "o", color="#333333", ms=6, zorder=5, mec="white", mew=1.2)
+# ---- 2) Abbildung 1: Phasendiagramm, zwei Fassungen ------------------------------
+#   abb_G01_phasendiagramm_co2.png             mit Betriebsbereich der Referenzanlage (Kap. 4)
+#   abb_G01_phasendiagramm_co2_grundlagen.png  ohne Betriebsbereich (Kap. 2, Grundlagen)
+def phasendiagramm(mit_betriebsbereich, datei):
+    fig, ax = plt.subplots(figsize=(7.4, 5.6))
+    # Schriftgrößen für den Druck bei 0,8 Textbreite (mindestens rund 7 pt im PDF)
+    flaechen(ax)
+    ax.plot(T_sub, p_sub, color="#333333", lw=1.4, zorder=3, label="Sublimationslinie")
+    ax.plot(T_mel, p_mel, color=COL_FEST, lw=1.4, zorder=3, label="Schmelzlinie")
+    ax.plot(T_s, p_s, color=COL_REIN, lw=2.0, zorder=3, label="Siedelinie")
+    ax.plot(T_pk, p_pk, color=COL_SUP, lw=1.4, ls=":", zorder=3,
+            label="pseudokritische Linie ($c_p$-Maximum)")
+    ax.plot(T_krit, p_krit, "o", color=COL_REIN, ms=8, zorder=5, mec="white", mew=1.5)
+    ax.plot(T_tr, p_tr, "o", color="#333333", ms=6, zorder=5, mec="white", mew=1.2)
 
-# Betriebsbereich der Referenzanlage
-(t0, t1), (q0, q1) = gb.BETRIEB_T, gb.BETRIEB_P
-ax.add_patch(plt.Rectangle((t0, q0), t1 - t0, q1 - q0, fc="none", ec=COL_BB, lw=1.6,
-                           ls="--", zorder=6, label="Betriebsbereich Referenzanlage"))
+    # Betriebsbereich der Referenzanlage (nur in der Fassung für Kap. 4)
+    if mit_betriebsbereich:
+        (t0, t1), (q0, q1) = gb.BETRIEB_T, gb.BETRIEB_P
+        ax.add_patch(plt.Rectangle((t0, q0), t1 - t0, q1 - q0, fc="none", ec=COL_BB, lw=1.6,
+                                   ls="--", zorder=6, label="Betriebsbereich Referenzanlage"))
 
-# Beschriftungen: jeweils mitten in die Fläche, mit Abstand zu allen Linien
-box = dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.8)
-ax.text(-68, 110, "fest", fontsize=12, color=COL_FEST, weight="bold", ha="center", va="center", bbox=box)
-ax.text(-22, 150, "flüssig", fontsize=13, color=COL_FLUE, weight="bold", ha="center", va="center", bbox=box)
-ax.text(40, 14, "gasförmig", fontsize=13, color=COL_GAS, weight="bold", ha="center", va="center", bbox=box)
-ax.text(84, 140, "überkritisch", fontsize=12, color=COL_SUP, weight="bold", ha="center", va="center", bbox=box)
-# beide Seiten der pseudokritischen Linie (kein Phasenwechsel, nur Übergang)
-ax.text(48, 178, "flüssigkeits-\nähnlich", fontsize=10, color=COL_SUP, style="italic",
-        ha="center", va="center", zorder=7)
-ax.text(87, 100, "gasähnlich", fontsize=10, color=COL_SUP, style="italic",
-        ha="center", va="center", zorder=7)
-ax.annotate("kritischer Punkt\n" + f"{T_krit:.1f} °C / {p_krit:.1f} bar".replace(".", ","), (T_krit, p_krit),
-            textcoords="data", xytext=(68, 36), fontsize=9, color=COL_REIN, bbox=box,
-            arrowprops=dict(arrowstyle="-", color=COL_REIN, lw=0.7))
-ax.annotate("Tripelpunkt\n" + f"{T_tr:.1f} °C / {p_tr:.1f} bar".replace(".", ",").replace("-", "−"), (T_tr, p_tr),
-            textcoords="data", xytext=(-50, 42), ha="left", va="center", fontsize=9,
-            color="#333333", bbox=box, arrowprops=dict(arrowstyle="-", color="#333333", lw=0.7))
+    # Beschriftungen: jeweils mitten in die Fläche, mit Abstand zu allen Linien
+    box = dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.8)
+    ax.text(-68, 110, "fest", fontsize=12, color=COL_FEST, weight="bold", ha="center", va="center", bbox=box)
+    ax.text(-22, 150, "flüssig", fontsize=13, color=COL_FLUE, weight="bold", ha="center", va="center", bbox=box)
+    ax.text(40, 14, "gasförmig", fontsize=13, color=COL_GAS, weight="bold", ha="center", va="center", bbox=box)
+    ax.text(84, 140, "überkritisch", fontsize=12, color=COL_SUP, weight="bold", ha="center", va="center", bbox=box)
+    # beide Seiten der pseudokritischen Linie (kein Phasenwechsel, nur Übergang)
+    ax.text(48, 178, "flüssigkeits-\nähnlich", fontsize=10, color=COL_SUP, style="italic",
+            ha="center", va="center", zorder=7)
+    ax.text(87, 100, "gasähnlich", fontsize=10, color=COL_SUP, style="italic",
+            ha="center", va="center", zorder=7)
+    ax.annotate("kritischer Punkt\n" + f"{T_krit:.1f} °C / {p_krit:.1f} bar".replace(".", ","), (T_krit, p_krit),
+                textcoords="data", xytext=(68, 36), fontsize=9, color=COL_REIN, bbox=box,
+                arrowprops=dict(arrowstyle="-", color=COL_REIN, lw=0.7))
+    ax.annotate("Tripelpunkt\n" + f"{T_tr:.1f} °C / {p_tr:.1f} bar".replace(".", ",").replace("-", "−"), (T_tr, p_tr),
+                textcoords="data", xytext=(-50, 42), ha="left", va="center", fontsize=9,
+                color="#333333", bbox=box, arrowprops=dict(arrowstyle="-", color="#333333", lw=0.7))
 
-ax.set_xlim(Tmin, Tmax)
-ax.set_ylim(Pmin, Pmax)
-ax.set_xlabel("Temperatur [°C]", fontsize=11)
-ax.set_ylabel("Druck [bar]", fontsize=11)
-# Legende in der Ecke oben links, Beschriftungen liegen darunter
-ax.legend(loc="upper left", fontsize=8.5, framealpha=0.95, borderaxespad=0.4,
-          handlelength=2.2, labelspacing=0.35)
-ax.grid(alpha=0.25, zorder=1)
-ax.tick_params(labelsize=10)
-fig.tight_layout()
-fig.savefig(gb.ABB / "abb_G01_phasendiagramm_co2.png", dpi=175)
-plt.close(fig)
-print("\ngespeichert: abb_G01_phasendiagramm_co2.png")
+    ax.set_xlim(Tmin, Tmax)
+    ax.set_ylim(Pmin, Pmax)
+    ax.set_xlabel("Temperatur [°C]", fontsize=11)
+    ax.set_ylabel("Druck [bar]", fontsize=11)
+    # Legende in der Ecke oben links, Beschriftungen liegen darunter
+    ax.legend(loc="upper left", fontsize=8.5, framealpha=0.95, borderaxespad=0.4,
+              handlelength=2.2, labelspacing=0.35)
+    ax.grid(alpha=0.25, zorder=1)
+    ax.tick_params(labelsize=10)
+    fig.tight_layout()
+    fig.savefig(gb.ABB / datei, dpi=175)
+    plt.close(fig)
+    print("gespeichert:", datei)
+
+
+phasendiagramm(True, "abb_G01_phasendiagramm_co2.png")
+phasendiagramm(False, "abb_G01_phasendiagramm_co2_grundlagen.png")
 
 # ---- 3) Abbildung 2: Dichte über Druck --------------------------------------------
 ISO = [(15.0, "#1F4E79"), (25.0, "#2E75B6"), (T_krit, "#00304F"),
