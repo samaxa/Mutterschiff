@@ -302,7 +302,7 @@ leg = ax.legend(fontsize=7, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0
 fig.canvas.draw()
 ax.set_title(ax.get_title(), pad=leg.get_window_extent().height * 72 / fig.dpi + 6, fontsize=ax.title.get_fontsize())
 fig.tight_layout()
-fig.savefig(ORDNER / "abb_K06_wasser.png", dpi=160)
+fig.savefig(kb.abb(ORDNER) / "abb_K06_wasser.png", dpi=160)
 plt.close(fig)
 
 # ---- Abbildung 2: Einträge je Quelle, alle Fälle der Mappe ---------------------------------------
@@ -325,7 +325,7 @@ ax.set(ylabel="Eintrag [mol-ppm, bezogen auf den Inhalt]", ylim=(0.01, 2e4),
 ax.grid(alpha=0.3, axis="y")
 ax.legend(fontsize=8, ncol=3)
 fig.tight_layout()
-fig.savefig(ORDNER / "abb_K06_eintraege.png", dpi=160)
+fig.savefig(kb.abb(ORDNER) / "abb_K06_eintraege.png", dpi=160)
 plt.close(fig)
 
 kb.speichere_json(ORDNER, "zusammensetzung_nach_kaverne.json", dict(

@@ -108,7 +108,7 @@ ax.set(xlabel="Gemisch gegenüber reinem CO₂ [%]",
 ax.set_xlim(min(rel) - 35, max(rel) + 45)
 ax.grid(alpha=0.3, axis="x")
 fig.tight_layout()
-fig.savefig(ORDNER / "abb_K05_rein_vs_gemisch.png", dpi=160)
+fig.savefig(kb.abb(ORDNER) / "abb_K05_rein_vs_gemisch.png", dpi=160)
 plt.close(fig)
 
 kb.speichere_json(ORDNER, "vergleich_rein_gemisch.json", dict(rate=R, betriebsweise=S, groessen=zeilen))

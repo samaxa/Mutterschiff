@@ -223,7 +223,7 @@ fig.suptitle(f"Einspeichern S1 (91 bar / 15 °C flüssig) bei leerer Kaverne, {R
 h_, l_ = a1.get_legend_handles_labels()
 fig.legend(h_, l_, loc="lower center", ncol=3, fontsize=6.6, frameon=False, bbox_to_anchor=(0.5, -0.01))
 fig.tight_layout(rect=(0, 0.05, 1, 1))
-fig.savefig(ORDNER / "abb_K07_saeule_erklaert.png", bbox_inches="tight")
+fig.savefig(kb.abb(ORDNER) / "abb_K07_saeule_erklaert.png", bbox_inches="tight")
 plt.close(fig)
 
 # ---- 3b) Kopfzustände und Leistung, alt gegen neu (50.000 Nm³/h) ---------------------------------
@@ -315,7 +315,7 @@ b3.set_title("S2: Antrieb und Kühlung, bisher und neu", loc="left", fontsize=8.
 b3.legend(loc="lower right", fontsize=5.9, framealpha=0.95, bbox_to_anchor=(1, 0.2))
 for a in (b1, b2, b3):
     a.grid(alpha=0.3)
-fig.savefig(ORDNER / "abb_K07_einspeicherstrategie.png", bbox_inches="tight")
+fig.savefig(kb.abb(ORDNER) / "abb_K07_einspeicherstrategie.png", bbox_inches="tight")
 plt.close(fig)
 
 kb.speichere_json(ORDNER, "einspeicherstrategie.json", dict(

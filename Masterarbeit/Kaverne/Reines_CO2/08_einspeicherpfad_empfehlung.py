@@ -160,7 +160,7 @@ if gas_leer["n_stufen"] != 1:
 fig.legend(handles=griffe,
            loc="lower center", ncol=3, fontsize=6.6, frameon=False, bbox_to_anchor=(0.5, -0.01))
 fig.tight_layout(rect=(0, 0.06, 1, 1))
-fig.savefig(ORDNER / "abb_K08_einspeicherpfad.png", bbox_inches="tight")
+fig.savefig(kb.abb(ORDNER) / "abb_K08_einspeicherpfad.png", bbox_inches="tight")
 plt.close(fig)
 
 # Bild 2: S1 nur mit Ventil
@@ -177,6 +177,6 @@ punkt(ax, kalt["T"], kalt["p"], "leer", ROT, dx=0, dy=-6, ha="center", mk="s")
 ax.set_ylabel("Druck [bar]")
 ax.set_title("S1 nur mit Ventil, ohne Vorwärmen", loc="left", fontsize=8.3, weight="bold", color=VOLL)
 fig.tight_layout()
-fig.savefig(ORDNER / "abb_K08_ohne_vorwaermen.png", bbox_inches="tight")
+fig.savefig(kb.abb(ORDNER) / "abb_K08_ohne_vorwaermen.png", bbox_inches="tight")
 plt.close(fig)
 print("gespeichert: abb_K08_einspeicherpfad.png, abb_K08_ohne_vorwaermen.png")

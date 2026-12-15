@@ -86,7 +86,7 @@ def phasenflaechen(ax, xmin, xmax, ymin, ymax, beschriftung):
 
 def speichern(fig, name):
     for ext in ("png", "pdf"):
-        fig.savefig(ORDNER / f"{name}.{ext}", dpi=300)
+        fig.savefig(kb.abb(ORDNER) / f"{name}.{ext}", dpi=300)
     plt.close(fig)
     print("gespeichert:", name)
 

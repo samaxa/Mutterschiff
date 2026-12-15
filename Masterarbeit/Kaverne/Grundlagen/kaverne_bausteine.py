@@ -95,6 +95,13 @@ KAVERNE = GRUNDLAGEN.parent                                   # Kaverne
 ORDNER_REIN = KAVERNE / "Reines_CO2"
 ORDNER_GEM = KAVERNE / "Begleitstoffe_CO2"
 ORDNER_AUSSPEICHERGAS = KAVERNE / "Ausspeichergas"
+
+
+def abb(ordner):
+    """Unterordner Abbildungen eines Ordners (wird bei Bedarf angelegt)."""
+    p = Path(ordner) / "Abbildungen"
+    p.mkdir(exist_ok=True)
+    return p
 sys.path.insert(0, str(KAVERNE.parent / "Einspeicherung" / "Begleitstoffe_CO2" / "Grundlagen"))
 import einspeicherung_bausteine as eb  # noqa: E402  (Stoffklassen, Pumpe, Durchsatz, Gebirge)
 import gemisch_worstcase as gw         # noqa: E402  (Zusammensetzung, Phasengrenze)
