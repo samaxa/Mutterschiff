@@ -250,7 +250,7 @@ T_MIN_AX, T_MAX_AX, P_MIN_AX, P_MAX_AX = -80.0, 100.0, 0.0, 130.0
 
 pg = gw.phasengrenze()          # vollstaendige Huellkurve des Worst Case (6 Komponenten)
 ax1.plot(pg["T_tau"], pg["p_tau"], "-", color="#1f4e79", lw=2.0,
-         label="6 Komponenten (Modell)")
+         label="6 Komponenten (Worst-Case-Gemisch)")
 ax1.plot(pg["T_blase"], pg["p_blase"], "-", color="#1f4e79", lw=2.0)
 
 # 9 Komponenten: build_phase_envelope bricht fuer dieses Gemisch ab, deshalb
@@ -263,11 +263,11 @@ for Q, T_von in ((0.0, -55.0), (1.0, -42.0)):
     T_ok = [T for T, p in zip(T_KURVE, pp) if p is not None]
     p_ok = [p for p in pp if p is not None]
     ax1.plot(T_ok, p_ok, "--", color="#d1495b", lw=1.6,
-             label="9 Komponenten (+ H₂O/O₂/H₂S)" if Q == 0 else None)
+             label="9 Komponenten (zusätzlich 30 ppm H₂O, 40 ppm O₂, 5 ppm H₂S)" if Q == 0 else None)
 
 T_cct, p_cct = pg["cricondentherm"]
 ax1.plot([T_cct], [p_cct], "o", color="#1f4e79", ms=6, zorder=6)
-ax1.annotate(f"Cricondentherm {T_cct:.1f} °C\ndarueber keine Phasengrenze mehr",
+ax1.annotate(f"Cricondentherm {T_cct:.1f} °C\ndarüber keine Phasengrenze mehr".replace(".", ","),
              (T_cct, p_cct), textcoords="offset points", xytext=(26, -4), fontsize=8.5,
              arrowprops=dict(arrowstyle="-", color="#555555", lw=0.7))
 
@@ -275,9 +275,8 @@ ax1.set_xlim(T_MIN_AX, T_MAX_AX)
 ax1.set_ylim(P_MIN_AX, P_MAX_AX)
 ax1.set_xlabel("Temperatur [°C]")
 ax1.set_ylabel("Druck [bar]")
-ax1.set_title("Zweiphasengebiet mit und ohne reaktive Spurenstoffe")
 ax1.grid(alpha=0.3)
-ax1.legend(loc="upper left", fontsize=9)
+ax1.legend(loc="upper left", fontsize=8.5, framealpha=0.95)
 
 fig.tight_layout()
 fig.savefig(ABB / "abb_abgrenzung_spurenstoffe.png", dpi=175)

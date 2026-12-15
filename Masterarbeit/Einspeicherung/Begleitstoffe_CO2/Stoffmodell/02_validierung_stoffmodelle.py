@@ -27,6 +27,7 @@ Ergebnis: Konsolenausgabe (Tabellen), abb_validierung_phasengrenze.png (Gemisch)
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 import numpy as np
 import CoolProp
 import CoolProp.CoolProp as CP
@@ -213,7 +214,7 @@ for name, eos in rein.items():
 # Betriebspunkte auf der 15-°C-Isotherme
 for ax in (a3, a4):
     ax.axvline(91.0, color=GRUEN, lw=1.0, alpha=0.7)
-a3.annotate("S1 Netzübergabe\n91 bar / 15 °C", (91.0, CP.PropsSI("D", "P", 91e5, "T", T_iso, "CO2")),
+a3.annotate("Übergabe Szenario 1\n91 bar / 15 °C", (91.0, CP.PropsSI("D", "P", 91e5, "T", T_iso, "CO2")),
             textcoords="offset points", xytext=(10, -40), fontsize=8.5, color=GRUEN)
 
 a1.set(xlabel="Temperatur [°C]", ylabel="Dampfdruck [bar]",
@@ -221,7 +222,7 @@ a1.set(xlabel="Temperatur [°C]", ylabel="Dampfdruck [bar]",
 a2.set(xlabel="Temperatur [°C]", ylabel="Abweichung von CoolProp [%]",
        title="b) Abweichung Dampfdruck")
 a3.set(xlabel="Druck [bar]", ylabel="Dichte [kg/m³]",
-       title="c) Dichte bei 15 °C (Pipelinetemperatur)")
+       title="c) Dichte bei 15 °C (Übergabe Szenario 1)")
 a4.set(xlabel="Druck [bar]", ylabel="Abweichung von CoolProp [%]",
        title="d) Abweichung Dichte bei 15 °C")
 a1.set_xlim(-60, 35)
@@ -234,8 +235,9 @@ a2.text(0.02, 0.88, "GERG-2008 liegt auf der Nulllinie (≤ 0,02 %)", transform=
 a4.text(0.30, 0.55, "GERG-2008 liegt auf der Nulllinie (≤ 0,02 %)", transform=a4.transAxes,
         fontsize=8.5, color=BLAU)
 
-fig.suptitle("Reines CO₂: CoolProp (Span-Wagner) im Vergleich mit drei weiteren Stoffmodellen",
-             fontsize=12)
+# kein Gesamttitel: die Aussage steht in der Bildunterschrift (Anhang zu Kap. 7)
+for ax in (a2, a4):
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",")))
 fig.tight_layout()
 fig.savefig(ABB / "abb_validierung_rein_co2.png", dpi=175)
 print("gespeichert: abb_validierung_rein_co2.png")

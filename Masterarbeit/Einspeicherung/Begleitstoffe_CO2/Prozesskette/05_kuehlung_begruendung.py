@@ -33,6 +33,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 import numpy as np
 
 ORDNER = Path(__file__).resolve().parents[1]
@@ -109,57 +110,75 @@ for med in (kb.REIN, kb.gemisch()):
         print(f"   KW {z['T_KW']:.0f} °C -> {z['T_K']:.0f} °C: ρ Pumpe {z['rho_pumpe']:.0f} kg/m³, "
               f"Kopf {z['p_kopf']:.1f} bar / {z['T_kopf']:.1f} °C, Pumpe {z['w_pumpe']:.2f} kJ/kg")
 
-# ---- Abbildung 1: 91-bar-Isobare (pseudokritische Linie) ----------------------------------------
+# ---- Abbildung 1 (Kap. 4.3): Dichte und c_p auf der 91-bar-Isobare --------------------------------
+# Stil wie abb_G01_pseudokritisch (Kap. 4.3): Inter, Legende im Diagramm mit Rahmen, Teiltitel, 175 dpi.
+# Für die Kurven ein feineres Raster (0,2 K) als in der JSON (1 K), damit das c_p-Maximum glatt ist.
 FARBE = {"rein": "#00304F", "gem": "#CA220E"}
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 5.3))
-for k, e in erg.items():
-    a1.plot(e["isobare"]["T"], e["isobare"]["rho"], color=FARBE[k], lw=2, label=e["name"])
-    a2.plot(e["isobare"]["T"], e["isobare"]["cp"], color=FARBE[k], lw=2, label=e["name"])
+GRUEN_K, ORANGE_K, GRAU_K = "#007335", "#EE7203", "#7F7F7F"
+T_PLOT = np.arange(10.0, 50.001, 0.2)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.6))
+for med in (kb.REIN, kb.gemisch()):
+    k = med.stoff.kurz
+    e = erg[k]
+    rho_p, cp_p = [], []
+    for T in T_PLOT:
+        AS = med._pt(eb.P_UEK, T) if med.ist_gemisch else med._AS
+        if not med.ist_gemisch:
+            AS.update(kb.CP.PT_INPUTS, eb.P_UEK * 1e5, T + 273.15)
+        rho_p.append(AS.rhomass()); cp_p.append(AS.cpmass() / 1000)
+    a1.plot(T_PLOT, rho_p, color=FARBE[k], lw=2)
+    a2.plot(T_PLOT, cp_p, color=FARBE[k], lw=2, label=e["name"])
     for a in (a1, a2):
-        a.axvline(e["T_pc_91"], color=FARBE[k], ls=":", lw=1.2)
-    a2.text(e["T_pc_91"] + 0.3, 13.5 if k == "rein" else 11.5, f"pseudokritisch\n{kb.de(e['T_pc_91'])} °C",
-            color=FARBE[k], fontsize=8)
+        a.axvline(e["T_pc_91"], color=FARBE[k], ls=":", lw=1.3,
+                  label=f"pseudokritische Temperatur {e['name']}: {kb.de(e['T_pc_91'])} °C" if a is a2 else None)
 for a in (a1, a2):
-    a.axvline(eb.T_K, color="#007335", lw=1.5, ls="--")
-    a.axvline(eb.T_ZK, color="#EE7203", lw=1.5, ls="--")
-    a.grid(alpha=0.3)
-a1.axhline(eb.RHO_MIN, color="#7F7F7F", lw=1, ls="--")
-a1.text(11, eb.RHO_MIN + 12, "500 kg/m³: Mindestdichte Pumpe (Q-121 S. 2)", fontsize=8, color="#555")
-a1.text(eb.T_K + 0.4, 250, "26 °C: Kühler vor\nder Pumpe", fontsize=8, color="#007335")
-a1.text(eb.T_ZK + 0.4, 250, "40 °C: übliche\nNachkühlung Erdgas", fontsize=8, color="#EE7203")
-a1.set(xlabel="Temperatur [°C]", ylabel="Dichte [kg/m³]", title="Dichte bei 91 bar (Pumpeneintritt)", ylim=(200, 950))
-a2.set(xlabel="Temperatur [°C]", ylabel="c_p [kJ/(kg K)]", title="Wärmekapazität bei 91 bar", ylim=(0, 16))
-a1.legend(fontsize=8)
-fig.suptitle("Warum der Kühler vor der Pumpe auf 26 °C kühlt: 40 °C läge bei 91 bar an der pseudokritischen Linie",
-             fontsize=11)
-fig.tight_layout(rect=[0, 0, 1, 0.94])
-fig.savefig(ABB / "abb_kuehlung_pseudokritisch.png", dpi=170)
+    a.axvline(eb.T_K, color=GRUEN_K, lw=1.5, ls="--",
+              label=f"{kb.de(eb.T_K, 0)} °C: Austritt Kühler vor der Pumpe" if a is a1 else None)
+    a.axvline(eb.T_ZK, color=ORANGE_K, lw=1.5, ls="--",
+              label=f"{kb.de(eb.T_ZK, 0)} °C: Austritt Zwischenkühler" if a is a1 else None)
+    a.grid(alpha=0.25, zorder=1)
+    a.set_xlabel("Temperatur [°C]")
+    a.set_xlim(10, 50)
+a1.axhline(eb.RHO_MIN, color=GRAU_K, lw=1.2, ls="-.", label="Mindestdichte Pumpe 500 kg/m³")
+a1.set(ylabel="Dichte [kg/m³]", ylim=(200, 950), title="Dichte bei 91 bar")
+a2.set(ylabel="isobare Wärmekapazität $c_p$ [kJ/(kg K)]", ylim=(0, 18),
+       title="Isobare Wärmekapazität bei 91 bar")
+a1.legend(loc="lower left", fontsize=8, framealpha=0.95)
+a2.legend(loc="upper left", fontsize=8, framealpha=0.95)
+fig.tight_layout()
+fig.savefig(ABB / "abb_kuehlung_pseudokritisch.png", dpi=175)
 plt.close(fig)
 
-# ---- Abbildung 2: Zwischenkühler-Temperatur -> Z und Austrittstemperatur Stufe 2 -----------------
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.8))
-for k, e in erg.items():
-    T = [z["T_ZK"] for z in e["zwischenkuehler"]]
-    a1.plot(T, [z["Z2"] for z in e["zwischenkuehler"]], "-o", color=FARBE[k], label=e["name"])
-    a2.plot(T, [z["T2"] for z in e["zwischenkuehler"]], "-o", color=FARBE[k], label=e["name"])
-a1.axhline(eb.Z_MIN, color="#7F7F7F", ls="--", lw=1)
-a1.text(20.5, eb.Z_MIN + 0.004, "Siemens Energy: Z > 0,65", fontsize=8)
-a1.axhline(eb.Z_Q017, color="#7F7F7F", ls=":", lw=1)
-a1.text(20.5, eb.Z_Q017 + 0.004, "Q-017 S. 44: Z ≥ 0,7", fontsize=8)
-a2.axhline(eb.T_MAX_STUFE, color="#CA220E", ls="--", lw=1)
-a2.text(20.5, eb.T_MAX_STUFE - 3, "Q-016 S. 4: ≤ 95 °C", fontsize=8, color="#CA220E")
-for a in (a1, a2):
-    a.axvline(eb.T_ZK, color="#EE7203", ls="--", lw=1.2)
-    a.grid(alpha=0.3)
-    a.set_xlabel("Zwischenkühler-Austritt [°C] (bei 55 bar)")
-a1.set(ylabel="Realgasfaktor Z am Eintritt Stufe 2", title="Kälter kühlen senkt Z")
-a2.set(ylabel="Austritt Stufe 2 [°C]", title="Wärmer kühlen hebt die Austrittstemperatur")
-a1.legend(fontsize=8)
-fig.suptitle("Zwischenkühler: 40 °C hält beide Grenzen ein (Z ≥ 0,7 und ≤ 95 °C)", fontsize=11)
-fig.tight_layout(rect=[0, 0, 1, 0.92])
-fig.savefig(ABB / "abb_zwischenkuehler.png", dpi=170)
-plt.close(fig)
-print("\ngespeichert: abb_kuehlung_pseudokritisch.png, abb_zwischenkuehler.png")
+# ---- Abbildung 2 (Anhang zu Kap. 5.2.3): Zwischenkühler-Temperatur -> Z und Austritt Stufe 2 ------
+# Stil wie die Kapitel-5-Abbildungen: Endgröße, Legende rahmenlos oberhalb, kein Titel, PNG und PDF.
+CM = 1 / 2.54
+with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 7.5, "axes.linewidth": 0.6,
+                     "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5,
+                     "ytick.major.size": 2.5, "legend.fontsize": 7}):
+    F5 = {"rein": "#0B2A4A", "gem": "#CA220E"}
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(15 * CM, 6.6 * CM))
+    fig.subplots_adjust(left=0.09, right=0.98, top=0.80, bottom=0.17, wspace=0.32)
+    for k, e in erg.items():
+        T = [z["T_ZK"] for z in e["zwischenkuehler"]]
+        a1.plot(T, [z["Z2"] for z in e["zwischenkuehler"]], "-o", ms=3, lw=1.4, color=F5[k], label=e["name"])
+        a2.plot(T, [z["T2"] for z in e["zwischenkuehler"]], "-o", ms=3, lw=1.4, color=F5[k])
+    a1.axhline(eb.Z_Q017, color="#7F7F7F", ls="--", lw=0.9, label="Grenze Realgasfaktor 0,7")
+    a2.axhline(eb.T_MAX_STUFE, color="#CA220E", ls="--", lw=0.9, label="Grenze Austrittstemperatur 95 °C")
+    for a in (a1, a2):
+        a.axvline(eb.T_ZK, color="#E8A33D", lw=1.2, label="Auslegung 40 °C" if a is a1 else None)
+        a.grid(alpha=0.3, lw=0.5)
+        a.set_xlabel("Austrittstemperatur Zwischenkühler [°C]")
+    a1.set_ylabel("Realgasfaktor $Z$ am Eintritt Stufe 2 [–]")
+    a1.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.2f}".replace(".", ",")))
+    a2.set_ylabel("Austrittstemperatur Stufe 2 [°C]")
+    h1, l1 = a1.get_legend_handles_labels()
+    h2, l2 = a2.get_legend_handles_labels()
+    fig.legend(h1 + h2, l1 + l2, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.0),
+               handlelength=2.2, columnspacing=1.2, handletextpad=0.5)
+    for ext in ("png", "pdf"):
+        fig.savefig(ABB / f"abb_zwischenkuehler.{ext}", dpi=300)
+    plt.close(fig)
+print("\ngespeichert: abb_kuehlung_pseudokritisch.png, abb_zwischenkuehler.png/.pdf")
 
 with open(ABB / "kuehlung_ergebnisse.json", "w", encoding="utf-8") as f:
     json.dump(kb._rein_json(erg), f, ensure_ascii=False, indent=1)
