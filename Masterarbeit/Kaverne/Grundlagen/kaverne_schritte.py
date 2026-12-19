@@ -153,7 +153,7 @@ def schritt_01(med, ordner):
     fig.suptitle(f"Säule im Bohrloch, {_titel(med)}: Stillstand (Gebirgstemperatur, nach Q-028 Fig. 3) und "
                  f"Einspeisen (strömend, adiabat)", fontsize=11)
     fig.tight_layout(rect=[0, 0, 1, 0.95])
-    fig.savefig(ordner / "abb_K01_gassaeulen.png", dpi=160)
+    fig.savefig(kb.abb(ordner) / "abb_K01_gassaeulen.png", dpi=160)
     plt.close(fig)
 
     # ---- Abbildung 2: Betriebsfenster im p-T-Diagramm
@@ -189,7 +189,7 @@ def schritt_01(med, ordner):
     ax.grid(alpha=0.3)
     ax.legend(fontsize=7.5, loc="upper left")
     fig.tight_layout()
-    fig.savefig(ordner / "abb_K01_betriebsfenster_pT.png", dpi=160)
+    fig.savefig(kb.abb(ordner) / "abb_K01_betriebsfenster_pT.png", dpi=160)
     plt.close(fig)
 
     erg = dict(kaverne=dict(name=KAV.name, z_lccs=KAV.z_lccs, z_mitte=KAV.z_mitte, T_lccs=KAV.T_lccs,
@@ -289,7 +289,7 @@ def schritt_02(med, ordner):
     ax2.legend(fontsize=8)
     fig.suptitle(f"Arbeitsgas Referenzkaverne, {_titel(med)} (V = 650.000 m³)", fontsize=11)
     fig.tight_layout(rect=[0, 0, 1, 0.95])
-    fig.savefig(ordner / "abb_K02_arbeitsgas.png", dpi=160)
+    fig.savefig(kb.abb(ordner) / "abb_K02_arbeitsgas.png", dpi=160)
     plt.close(fig)
 
     erg = dict(TGV=TGV, varianten=zeilen, dbi_kontrolle=dbi, dichtekurve=kurve,
@@ -368,7 +368,7 @@ def schritt_03(med, ordner):
     ax.grid(alpha=0.3)
     ax.legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig(ordner / "abb_K03_ratengrenze.png", dpi=160)
+    fig.savefig(kb.abb(ordner) / "abb_K03_ratengrenze.png", dpi=160)
     plt.close(fig)
 
     fig, axs = plt.subplots(1, 3, figsize=(15, 5))
@@ -392,7 +392,7 @@ def schritt_03(med, ordner):
     fig.suptitle(f"Speicherzyklus {_titel(med)}: aus – 21,67 d – ein (Einspeisung S1 bzw. S2) – 21,67 d "
                  "(10 bar/d, UA nach Q-028)", fontsize=11)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
-    fig.savefig(ordner / "abb_K03_zyklus.png", dpi=150)
+    fig.savefig(kb.abb(ordner) / "abb_K03_zyklus.png", dpi=150)
     plt.close(fig)
 
     fig, axs = plt.subplots(1, 2, figsize=(13, 5))
@@ -411,7 +411,7 @@ def schritt_03(med, ordner):
         a.grid(alpha=0.3)
     fig.suptitle(f"Betriebsweise {_titel(med)}, {RATE_A}: Stillstand 21,67 d (Q-028) gegen kontinuierlich", fontsize=11)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
-    fig.savefig(ordner / "abb_K03_betriebsweise.png", dpi=150)
+    fig.savefig(kb.abb(ordner) / "abb_K03_betriebsweise.png", dpi=150)
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(9.5, 6.5))
@@ -427,7 +427,7 @@ def schritt_03(med, ordner):
     ax.grid(alpha=0.3)
     ax.legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig(ordner / "abb_K03_zyklus_pT.png", dpi=160)
+    fig.savefig(kb.abb(ordner) / "abb_K03_zyklus_pT.png", dpi=160)
     plt.close(fig)
 
     erg = dict(validierung_q028=valid, ratengrenze=grenze, grenzrate=gr, zyklen=zyklen,
@@ -667,7 +667,7 @@ def schritt_04(med, ordner, teile=None):
         a.grid(alpha=0.3)
     fig.suptitle(f"Bohrlochkopf, {_titel(med)}: Kopfdruckfenster beim Ein- und Ausspeichern", fontsize=11)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
-    fig.savefig(ordner / "abb_K04_kopfdruckfenster.png", dpi=150)
+    fig.savefig(kb.abb(ordner) / "abb_K04_kopfdruckfenster.png", dpi=150)
     plt.close(fig)
 
     # ---- Abbildung 2: Kopfzustände im p-T-Diagramm
@@ -689,7 +689,7 @@ def schritt_04(med, ordner, teile=None):
     ax.grid(alpha=0.3)
     ax.legend(fontsize=7.5, loc="upper left")
     fig.tight_layout()
-    fig.savefig(ordner / "abb_K04_kopfzustand_pT.png", dpi=160)
+    fig.savefig(kb.abb(ordner) / "abb_K04_kopfzustand_pT.png", dpi=160)
     plt.close(fig)
 
     erg = dict(annahmen=dict(D_strang=kb.D_STRANG, f_darcy=kb.F_DARCY, v_max=kb.V_MAX_STRANG, p_rueckgabe=kb.P_RUECKGABE,

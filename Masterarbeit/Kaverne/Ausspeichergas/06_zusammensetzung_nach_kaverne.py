@@ -45,6 +45,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 import numpy as np
 from CoolProp.CoolProp import PropsSI
 
@@ -315,31 +316,44 @@ leg = ax.legend(fontsize=7, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0
 fig.canvas.draw()
 ax.set_title(ax.get_title(), pad=leg.get_window_extent().height * 72 / fig.dpi + 6, fontsize=ax.title.get_fontsize())
 fig.tight_layout()
-fig.savefig(ORDNER / "abb_K06_wasser.png", dpi=160)
+fig.savefig(kb.abb(ORDNER) / "abb_K06_wasser.png", dpi=160)
 plt.close(fig)
 
-# ---- Abbildung 2: Einträge je Quelle, alle Fälle der Mappe ---------------------------------------
-fig, ax = plt.subplots(figsize=(12.5, 5.4))
-quellen = list(details["gem_max"]["ppm"].keys())
-x = np.arange(len(quellen))
-STIL = (("rein_min", "#9DC3E6", "rein Min"), ("rein_max", "#00304F", "rein Max"),
-        ("gem_min", "#F4B183", "Gemisch Min"), ("gem_max", "#CA220E", "Gemisch Max (Auslegung)"),
-        ("gem_max_ohne_stillstand", "#7F0F05", "Gemisch Max ohne Stillstand"),
-        ("gem_max_ab_2_zyklus", "#A5A5A5", "Gemisch Max ab 2. Zyklus"))
-bw = 0.8 / len(STIL)
-for j, (fall, c, lab) in enumerate(STIL):
-    ax.bar(x + (j - (len(STIL) - 1) / 2) * bw, [max(details[fall]["ppm"][q], 1e-3) for q in quellen], bw,
-           color=c, label=lab)
-ax.set_yscale("log")
-ax.set_xticks(x)
-ax.set_xticklabels([q.replace("_", "\n") for q in quellen], fontsize=8)
-ax.set(ylabel="Eintrag [mol-ppm, bezogen auf den Inhalt]", ylim=(0.01, 2e4),
-       title=f"Was das CO₂ in der Kaverne aufnimmt - Bandbreite (Q-089, Q-096, Q-140), {RATE_TXT}")
-ax.grid(alpha=0.3, axis="y")
-ax.legend(fontsize=8, ncol=3)
-fig.tight_layout()
-fig.savefig(ORDNER / "abb_K06_eintraege.png", dpi=160)
-plt.close(fig)
+# ---- Abbildung 2 (Anhang zu Kap. 5.4.1): Einträge je Quelle, alle Fälle der Mappe ----------------
+# Stil wie die Kapitel-5-Abbildungen: DejaVu Sans 7,5 pt, Endgröße 14,2 cm, Legende rahmenlos oberhalb,
+# kein Titel, PNG und PDF. Abb. K06_wasser oben bleibt unverändert.
+NAMEN = {"Wasser": "Wasser", "Resterdgas_CH4": "CH₄ aus\nResterdgas", "Resterdgas_C2plus": "C₂+ aus\nResterdgas",
+         "Resterdgas_N2_CO2": "N₂, CO₂ aus\nResterdgas", "CH4_mikrobiell": "CH₄\nmikrobiell",
+         "H2S_mikrobiell": "H₂S\nmikrobiell", "H2S_Anlieferung": "H₂S\nÜbergabe", "COS_Anlieferung": "COS\nÜbergabe",
+         "O2_Anlieferung": "O₂\nÜbergabe", "NOx_Anlieferung": "NOₓ\nÜbergabe", "Diesel": "Diesel",
+         "Verdichteroel": "Verdichteröl"}
+with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 7.5, "axes.linewidth": 0.6,
+                     "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5,
+                     "ytick.major.size": 2.5, "legend.fontsize": 7}):
+    fig, ax = plt.subplots(figsize=(14.2 / 2.54, 8.6 / 2.54))
+    fig.subplots_adjust(left=0.105, right=0.99, top=0.85, bottom=0.25)
+    quellen = list(details["gem_max"]["ppm"].keys())
+    x = np.arange(len(quellen))
+    STIL = (("rein_min", "#9DC3E6", "reines CO₂, Min-Fall"), ("rein_max", "#0B2A4A", "reines CO₂, Max-Fall"),
+            ("gem_min", "#F4B183", "Gemisch, Min-Fall"), ("gem_max", "#CA220E", "Gemisch, Max-Fall (Auslegung)"),
+            ("gem_max_ohne_stillstand", "#7F0F05", "Gemisch, Max-Fall ohne Stillstand"),
+            ("gem_max_ab_2_zyklus", "#A5A5A5", "Gemisch, Max-Fall ab dem 2. Zyklus"))
+    bw = 0.84 / len(STIL)
+    for j, (fall, c, lab) in enumerate(STIL):
+        ax.bar(x + (j - (len(STIL) - 1) / 2) * bw, [max(details[fall]["ppm"][q], 1e-3) for q in quellen], bw,
+               color=c, label=lab, zorder=3)
+    ax.set_yscale("log")
+    ax.set_xticks(x)
+    ax.set_xticklabels([NAMEN.get(q, q).replace("\n", " ") for q in quellen], rotation=35, ha="right",
+                       rotation_mode="anchor")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",")))
+    ax.set(ylabel="Eintrag [mol-ppm]", ylim=(0.01, 2e4), xlim=(-0.6, len(quellen) - 0.4))
+    ax.grid(color="0.9", lw=0.5, axis="y", zorder=0)
+    fig.legend(ncol=3, loc="upper center", frameon=False, bbox_to_anchor=(0.5, 1.0), handlelength=1.6,
+               columnspacing=1.2, handletextpad=0.5)
+    for ext in ("png", "pdf"):
+        fig.savefig(kb.abb(ORDNER) / f"abb_K06_eintraege.{ext}", dpi=300)
+    plt.close(fig)
 
 kb.speichere_json(ORDNER, "zusammensetzung_nach_kaverne.json", dict(
     stand="19.12.2026", auslegungsfall="gem_max", rate=RATE_TXT, zyklus=ZYKLUS, rueckgabe=RUECKGABE,

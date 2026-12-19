@@ -1,0 +1,7 @@
+# Python-Pakete für die Skripte der Masterarbeit
+# CoolProp muss 8.0.0 bleiben: Ab 8.1 verschieben sich die Gemisch-Ergebnisse (z. B. Blasendruck bei 15 °C 71,9 -> 73,3 bar).
+CoolProp==8.0.0
+numpy
+scipy
+matplotlib
+thermopack

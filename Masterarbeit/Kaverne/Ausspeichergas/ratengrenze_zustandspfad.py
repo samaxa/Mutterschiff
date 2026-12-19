@@ -25,6 +25,8 @@ Nur reines CO₂ und nur der erste Ausspeichervorgang. Eigenständig lauffähig
 (numpy, matplotlib, CoolProp), greift nicht in die bestehenden Skripte ein.
 Aufruf: python ratengrenze_zustandspfad.py   ->  abb_Z_ratengrenze_zustandspfad.png
 """
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 import CoolProp.CoolProp as CP
@@ -167,5 +169,7 @@ for j, (name, e) in enumerate(erg.items()):
 fig.suptitle("Ratengrenze entlang des Zustandspfads beim Ausspeichern, reines CO₂, 10 bar/d", fontsize=13)
 fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=9, frameon=False)
 fig.tight_layout(rect=(0, 0.07, 1, 1))
-fig.savefig("abb_Z_ratengrenze_zustandspfad.png", dpi=170)
+_ABB = Path(__file__).resolve().parent / "Abbildungen"
+_ABB.mkdir(exist_ok=True)
+fig.savefig(_ABB / "abb_Z_ratengrenze_zustandspfad.png", dpi=170)
 print("gespeichert: abb_Z_ratengrenze_zustandspfad.png")

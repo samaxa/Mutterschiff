@@ -240,48 +240,66 @@ zweiphasig = [[GEM.gasanteil(p, T) not in (0.0, 1.0) for T in T_RASTER] for p in
 # Linie ρ = 500 kg/m3 im überkritischen Gebiet (für Diagramm und Excel)
 iso500 = [(float(T_bei_rho(p, RHO_MIN)), float(p)) for p in np.arange(84.0, 131.0, 4.0)]
 
-# ---- 8) Abbildung 1: Pfade im Phasendiagramm des Gemischs -------------------
-ROT, GRUEN, BLAU, VIOLETT, GRAU, ORANGE = "#CA220E", "#007335", "#0476D9", "#7030A0", "#8C8C8C", "#EE7203"
+# ---- 8) Abbildung 1 (Anhang zu Kap. 5.2.3): die fünf Wege im Phasendiagramm des Gemischs ------
+# Stil wie abb_fliessbild_einspeicherpfad_pT_S2 (Kap. 5.2.3): DejaVu Sans 7,5 pt, Endgröße 14,2 cm,
+# Legende rahmenlos oberhalb, kein Titel, Zweiphasengebiet des Gemischs hinterlegt, PNG und PDF.
+from matplotlib.lines import Line2D      # noqa: E402
+from matplotlib.patches import Patch     # noqa: E402
+CM = 1 / 2.54
+C_B, C_A, C_C, C_D, C_E = "#1F5A96", "#4C9BE8", "#E8A33D", "#7F7F7F", "#CA220E"
+C_GEM, C_LBL = "#C0504D", "#6A6A6A"
 pg = GEM.pg
-fig, ax = plt.subplots(figsize=(11, 7))
-T_s = np.linspace(PropsSI("Ttriple", "CO2"), PropsSI("Tcrit", "CO2"), 150)
-ax.plot(T_s - 273.15, [PropsSI("P", "T", T, "Q", 0, "CO2") / 1e5 for T in T_s],
-        color=GRAU, lw=1.2, ls="--", label="Sättigungslinie reines CO₂")
-T_huelle = np.concatenate([pg["T_tau"], pg["T_blase"]])
-p_huelle = np.concatenate([pg["p_tau"], pg["p_blase"]])
-ax.fill(T_huelle, p_huelle, color=ROT, alpha=0.15, lw=0)
-ax.plot(T_huelle, p_huelle, color=ROT, lw=1.6, label="Zweiphasengebiet Gemisch")
-ax.plot(*zip(*iso500), color=ORANGE, lw=1.4, ls=":", label="ρ = 500 kg/m³ (Gemisch)")
+with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 7.5, "axes.linewidth": 0.6,
+                     "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5,
+                     "ytick.major.size": 2.5, "legend.fontsize": 7}):
+    fig, ax = plt.subplots(figsize=(14.2 * CM, 9.4 * CM))
+    fig.subplots_adjust(left=0.08, right=0.98, top=0.83, bottom=0.11)
+    T_s = np.linspace(PropsSI("Ttriple", "CO2"), PropsSI("Tcrit", "CO2"), 150)
+    ax.plot(T_s - 273.15, [PropsSI("P", "T", T, "Q", 0, "CO2") / 1e5 for T in T_s], color="0.25", lw=1.0, zorder=2)
+    T_huelle = np.concatenate([pg["T_tau"], pg["T_blase"]])
+    p_huelle = np.concatenate([pg["p_tau"], pg["p_blase"]])
+    ax.fill(T_huelle, p_huelle, fc=C_GEM, alpha=0.13, ec="none", zorder=1)
+    ax.plot(T_huelle, p_huelle, color=C_GEM, lw=0.8, zorder=1)
+    ax.axhline(GEM.P_GRENZE + U_PG, color=C_GEM, lw=0.7, ls=(0, (3, 2)), zorder=1)
+    ax.plot(*zip(*iso500), color=C_LBL, lw=0.8, ls=(0, (1, 1.5)), zorder=1)
+    ax.text(-40, 100, "flüssig", fontsize=6.5, color=C_LBL)
+    ax.text(80, 20, "gasförmig", fontsize=6.5, color=C_LBL)
 
+    def zeichne(pf, pumpe, farbe, ls, lw):
+        V1, V2 = pf["V"]
+        T = [T_S2, V1["T2"], pf["ZK"]["T"], V2["T2"], pf["K"]["T"]]
+        p = [p_S2, V1["p2"], V1["p2"], V2["p2"], pf["K"]["p"]]
+        if pumpe:
+            T.append(pf["P"]["T2"])
+            p.append(pf["P"]["p2"])
+        ax.plot(T, p, color=farbe, ls=ls, lw=lw, marker="o", ms=2.6, zorder=3)
 
-def zeichne(pf, pumpe, farbe, ls, name):
-    V1, V2 = pf["V"]
-    T = [T_S2, V1["T2"], pf["ZK"]["T"], V2["T2"], pf["K"]["T"]]
-    p = [p_S2, V1["p2"], V1["p2"], V2["p2"], pf["K"]["p"]]
-    if pumpe:
-        T.append(pf["P"]["T2"])
-        p.append(pf["P"]["p2"])
-    ax.plot(T, p, color=farbe, ls=ls, lw=2, marker="o", ms=4, label=name)
-
-
-g = erg[GEM.name]
-zeichne(g["A"], True, BLAU, "-", "A unterkritisch verflüssigen (80 bar, 20 °C)")
-zeichne(g["B"], True, GRUEN, "-", "B überkritisch kühlen (ZK 40 °C, Kühler 91 bar / 26 °C) – gewählt")
-zeichne(g["C"], False, VIOLETT, "--", "C durchverdichten")
-ax.plot([T_S2, -40], [p_S2, p_S2], color=GRAU, lw=2, ls="-.", marker="o", ms=4,
-        label="D tiefkalt bei 30 bar (bleibt zweiphasig)")
-ax.plot(25, 80, "x", color=ROT, ms=10, mew=2.5, label="E Pumpe im Zweiphasengebiet (18 Vol-% Gas)")
-ax.axhline(GEM.P_GRENZE + U_PG, color=ROT, lw=0.8, ls=":")
-ax.text(-38, GEM.P_GRENZE + U_PG + 1.5, "Cricondenbar + 3 bar", color=ROT, fontsize=8)
-ax.set(xlim=(-45, 100), ylim=(0, 125), xlabel="Temperatur [°C]", ylabel="Druck [bar]",
-       title="Phasenpfade der gasförmigen Anlieferung S2 – Worst-Case-Gemisch")
-ax.grid(alpha=0.3)
-ax.legend(loc="upper left", fontsize=8)
-fig.tight_layout()
-fig.savefig(ABB / "abb_phasenpfade_gemisch.png", dpi=200)
-print("\ngespeichert: abb_phasenpfade_gemisch.png")
+    g = erg[GEM.name]
+    zeichne(g["C"], False, C_C, (0, (3.0, 1.8)), 1.1)
+    zeichne(g["A"], True, C_A, "-", 1.1)
+    zeichne(g["B"], True, C_B, "-", 1.8)
+    ax.plot([T_S2, -40], [p_S2, p_S2], color=C_D, lw=1.1, ls=(0, (5, 2, 1, 2)), marker="o", ms=2.6, zorder=3)
+    ax.plot(25, 80, "x", color=C_E, ms=6, mew=1.8, zorder=4)
+    ax.set(xlim=(-45, 110), ylim=(0, 135), xlabel="Temperatur [°C]", ylabel="Druck [bar]")
+    ax.grid(color="0.9", lw=0.5, zorder=0)
+    h = [Line2D([], [], color=C_B, lw=1.8, marker="o", ms=2.6, label="B überkritisch kühlen (gewählt)"),
+         Line2D([], [], color=C_A, lw=1.1, marker="o", ms=2.6, label="A unterkritisch verflüssigen"),
+         Line2D([], [], color=C_C, lw=1.1, ls=(0, (3.0, 1.8)), marker="o", ms=2.6, label="C durchverdichten"),
+         Line2D([], [], color=C_D, lw=1.1, ls=(0, (5, 2, 1, 2)), marker="o", ms=2.6, label="D tiefkalt verflüssigen"),
+         Line2D([], [], color=C_E, lw=0, marker="x", ms=6, mew=1.8, label="E Pumpe im Zweiphasengebiet"),
+         Line2D([], [], color="0.25", lw=1.0, label="Siedelinie CO₂"),
+         Patch(fc=C_GEM, alpha=0.25, ec=C_GEM, lw=0.8, label="Zweiphasengebiet Gemisch"),
+         Line2D([], [], color=C_GEM, lw=0.7, ls=(0, (3, 2)), label="Cricondenbar + 3 bar"),
+         Line2D([], [], color=C_LBL, lw=0.8, ls=(0, (1, 1.5)), label="Dichte 500 kg/m³ (Gemisch)")]
+    fig.legend(handles=h, ncol=3, loc="upper center", frameon=False, bbox_to_anchor=(0.5, 1.0),
+               handlelength=2.2, columnspacing=1.2, handletextpad=0.5)
+    for ext in ("png", "pdf"):
+        fig.savefig(ABB / f"abb_phasenpfade_gemisch.{ext}", dpi=300)
+    plt.close(fig)
+print("\ngespeichert: abb_phasenpfade_gemisch.png/.pdf")
 
 # ---- 9) Abbildung 2: Dichte am Pumpeneintritt über der Kühltemperatur -------
+ROT, GRUEN, BLAU, VIOLETT, GRAU, ORANGE = "#CA220E", "#007335", "#0476D9", "#7030A0", "#8C8C8C", "#EE7203"
 fig, ax = plt.subplots(figsize=(9, 5.5))
 T_fein = np.arange(14.0, 36.01, 0.5)
 rho_A = [GEM.rho(p_V[GEM.name], T) for T in T_fein]
