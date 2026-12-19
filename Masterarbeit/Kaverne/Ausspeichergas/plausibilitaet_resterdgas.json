@@ -1,0 +1,50 @@
+{
+ "quelle": "07_plausibilitaet_resterdgas.py",
+ "coolprop": "8.0.0",
+ "q139": {
+  "p_bar": 140.0,
+  "T_C": 40.0,
+  "x_ch4_h2_mol_prozent": [
+   0.5,
+   1.0
+  ],
+  "restgas_nm3": 260000.0,
+  "kaverne_d_m": 40.0,
+  "kaverne_h_m": 287.0,
+  "V_m3": 360654.83663210826,
+  "n_mol": 11599892.924065316,
+  "mol_je_m3": 32.163419829297816,
+  "seiten": "S. 81, S. 87 Tab. 15, S. 101 Tab. 22"
+ },
+ "weg_A": {
+  "rho_n_h2": 4969.741563834666,
+  "rho_n_co2": 17343.110843055645,
+  "verhaeltnis_co2_h2": 3.4897409896046296,
+  "x_ch4_co2_mol_prozent": [
+   0.14327710895720303,
+   0.28655421791440605
+  ]
+ },
+ "weg_B": {
+  "V_kaverne_m3": 650000.0,
+  "diese_arbeit": {
+   "gem_min": {
+    "ppm_resterdgas": 1082.4510926498394,
+    "ppm_ch4": 1039.3652305761684,
+    "mol_prozent_ch4": 0.10393652305761684,
+    "n_mol": 12094501.517374,
+    "mol_je_m3": 18.606925411344616,
+    "nm3": 271086.1570104208
+   },
+   "gem_max": {
+    "ppm_resterdgas": 2164.902185299679,
+    "ppm_ch4": 1906.0057735790092,
+    "mol_prozent_ch4": 0.19060057735790092,
+    "n_mol": 24189003.034748,
+    "mol_je_m3": 37.21385082268923,
+    "nm3": 542172.3140208416
+   }
+  }
+ },
+ "hinweis": "Normvolumen ideal (22,414 l/mol). Plausibilitätsprüfung der Größenordnung, kein Ersatz für Q-089."
+}

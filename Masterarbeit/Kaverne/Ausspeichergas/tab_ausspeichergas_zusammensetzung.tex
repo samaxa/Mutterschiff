@@ -1,0 +1,35 @@
+% erzeugt von Kaverne/Ausspeichergas/08_tabelle_ausspeichergas.py aus zusammensetzung_nach_kaverne.json
+\begin{table}[htb]
+  \centering
+  \caption{Zusammensetzung des Ausspeichergases mit dem \fremd{Worst-Case}-Gemisch als Grundgas im ersten Zyklus bei \SI{50000}{Nm^3/h}, Grundlage des Ausspeicherpfads}
+  \label{tab:ausspeichergas-zusammensetzung}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.18\textwidth}rrrr>{\raggedright\arraybackslash}p{0.22\textwidth}}
+    \toprule
+    Komponente & Übergabe & Min-Fall & Max-Fall & \shortstack[r]{Max-Fall\\ab 2.~Zyklus} & Herkunft \\
+    \midrule
+    \multicolumn{6}{l}{\textit{Hauptkomponenten in mol-\%, trocken}} \\
+    \ce{CO2} & 95{,}00 & 94{,}89 & 94{,}81 & 95{,}01 & Übergabe \\
+    \ce{N2} & 2{,}40 & 2{,}40 & 2{,}40 & 2{,}40 & Übergabe, Resterdgas \\
+    \ce{Ar} & 1{,}00 & 1{,}00 & 1{,}00 & 1{,}00 & Übergabe \\
+    \ce{CH4} & 1{,}00 & 1{,}10 & 1{,}19 & 1{,}01 & Übergabe, Resterdgas, mikrobiell \\
+    \ce{C2H6} und höhere & -- & 0{,}003 & 0{,}019 & -- & Resterdgas~\cite{Q-140} \\
+    \ce{H2} & 0{,}50 & 0{,}50 & 0{,}48 & 0{,}48 & Übergabe \\
+    \ce{CO} & 0{,}10 & 0{,}10 & 0{,}10 & 0{,}10 & Übergabe \\
+    \midrule
+    \multicolumn{6}{l}{\textit{Spurenstoffe in ppm-mol, trocken}} \\
+    \ce{H2S} & 0{,}5 & 0{,}5 & 10{,}5 & 10{,}5 & Übergabe, mikrobiell \\
+    \ce{COS} & 14{,}5 & 14{,}5 & 14{,}5 & 14{,}5 & Übergabe \\
+    \ce{SO2} & 5{,}0 & 5{,}0 & 5{,}0 & 5{,}0 & Übergabe \\
+    \ce{O2} & 10{,}0 & 10{,}0 & 10{,}0 & 10{,}0 & Übergabe \\
+    \ce{NO_x} & 10{,}0 & 10{,}0 & 10{,}0 & 10{,}0 & Übergabe \\
+    Diesel (C10 bis C20) & -- & 0{,}03 & 0{,}57 & 0{,}57 & Blanket~\cite{Q-089} \\
+    Verdichteröl & -- & -- & 0{,}19 & 0{,}19 & Verdichter S2~\cite{Q-089} \\
+    \midrule
+    \ce{H2O} in ppm-mol, feucht & 30 & 5.605 & 7.473 & 7.473 & Sättigung in der Kaverne~\cite{Q-124} \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \parbox{0.97\textwidth}{\footnotesize Trocken: bezogen auf das Gas ohne Wasser. Übergabe nach den Tabellen~\ref{tab:zusammensetzung} und~\ref{tab:spurenstoffe}, Einträge aus der Kaverne nach Tabelle~\ref{tab:eintraege}. Max-Fall ist der Auslegungsfall. --: kein Anteil.}
+\end{table}

@@ -324,8 +324,9 @@ plt.close(fig)
 # kein Titel, PNG und PDF. Abb. K06_wasser oben bleibt unverändert.
 NAMEN = {"Wasser": "Wasser", "Resterdgas_CH4": "CH₄ aus\nResterdgas", "Resterdgas_C2plus": "C₂+ aus\nResterdgas",
          "Resterdgas_N2_CO2": "N₂, CO₂ aus\nResterdgas", "CH4_mikrobiell": "CH₄\nmikrobiell",
-         "H2S_mikrobiell": "H₂S\nmikrobiell", "H2S_Anlieferung": "H₂S\nÜbergabe", "COS_Anlieferung": "COS\nÜbergabe",
-         "O2_Anlieferung": "O₂\nÜbergabe", "NOx_Anlieferung": "NOₓ\nÜbergabe", "Diesel": "Diesel",
+         "H2S_mikrobiell": "H₂S\nmikrobiell", "H2S_Uebergabe": "H₂S\nÜbergabe", "COS_Uebergabe": "COS\nÜbergabe",
+         "SO2_Uebergabe": "SO₂\nÜbergabe", "O2_Uebergabe": "O₂\nÜbergabe", "NOx_Uebergabe": "NOₓ\nÜbergabe",
+         "Diesel": "Diesel",
          "Verdichteroel": "Verdichteröl"}
 with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 7.5, "axes.linewidth": 0.6,
                      "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5,
