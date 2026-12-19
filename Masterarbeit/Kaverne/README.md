@@ -24,9 +24,13 @@ Kaverne/
 | 03 | `03_kavernenzyklus.py` | Rate aus 10 bar/d, Kavernenbilanz über einen Zyklus für S1/S2 × 2 Raten × (Stillstand 21,67 d / kontinuierlich), Grenzrate, Nachrechnung Q-028 | `kavernenzyklus.json`, `abb_K03_*.png` |
 | 04 | `04_bohrlochkopf.py` | Kopfdruckfenster beim Ein- und Ausspeichern, Pumpe oder Drossel, Phase im Strang, Reibung | `bohrlochkopf.json`, `abb_K04_*.png` |
 | 05 | `Begleitstoffe_CO2/05_vergleich_rein_gemisch.py` | Welcher Stoff ist je Auslegungsgröße ungünstiger? | `vergleich_rein_gemisch.json`, `abb_K05_rein_vs_gemisch.png` |
-| 06 | `Ausspeichergas/06_zusammensetzung_nach_kaverne.py` | Zusammensetzung des Ausspeichergases (Stand 18.11.2026, 50.000 Nm³/h): sechs Fälle wie die Mappe `CO2_Ausspeichergas_Zusammensetzung.xlsx` (rein/Gemisch × Min/Max, Gemisch Max ohne Stillstand, ab 2. Zyklus); Resterdgas als Erdgas H (Q-140), Begleitstoffe der Anlieferung (Q-096), Rückgabegrenzen OGE | `zusammensetzung_nach_kaverne.json`, `abb_K06_*.png` |
+| 06 | `Ausspeichergas/06_zusammensetzung_nach_kaverne.py` | Zusammensetzung des Ausspeichergases (Stand 19.12.2026: Übergabe nach OGE mit H₂S 0,5, O₂ 10, NOₓ 10, SO₂ 5, COS 14,5 ppm-mol; 50.000 Nm³/h): sechs Fälle wie die Mappe `CO2_Ausspeichergas_Zusammensetzung.xlsx` (rein/Gemisch × Min/Max, Gemisch Max ohne Stillstand, ab 2. Zyklus); Resterdgas als Erdgas H (Q-140), Begleitstoffe der Anlieferung (Q-096), Rückgabegrenzen OGE | `zusammensetzung_nach_kaverne.json`, `abb_K06_*.png` |
+| 06a | `Ausspeichergas/abb_K06_eintraege_arbeit.py` | Abbildung der Einträge je Quelle für die Arbeit (Anhang) | `abb_K06_eintraege.pdf` |
+| 10 | `Begleitstoffe_CO2/10_kopfzustaende_gemisch.py` | Kopfzustände K1–K4 beim Ausspeichern mit dem Gemisch, Vergleich mit reinem CO₂ (S2, 50.000 Nm³/h, Stillstand 21,67 d); zweiphasiger Strang mit 60 Stützstellen, jeder 12. Zeitschritt, Prüfung mit 150 Stützstellen; Laufzeit Cloud ca. 25 min, zweiter Lauf Sekunden (Zwischenstände in `kopfpfad_gemisch.json`) | `kopfpfad_gemisch.json`, `kopfzustaende_rein_vs_gemisch.json` |
+| 10a | `Begleitstoffe_CO2/abb_K10_kopfzustaende.py` | Abbildung K1–K4 rein gegen Gemisch (p-T und Kopftemperatur über die Zeit) | `abb_K10_kopfzustaende.png/.pdf` |
+| 10b | `Begleitstoffe_CO2/excel_kopfzustaende_erzeugen.py` | Rechenübersicht Kopfzustände, Strangprofile K1/K3 mit Excel-Nachrechnung des Drucks | `CO2_Kopfzustaende_Rechenuebersicht.xlsx` |
 
-Reihenfolge: `Reines_CO2/01–04` → `Begleitstoffe_CO2/01–04` → `Begleitstoffe_CO2/05` → `Ausspeichergas/06` → `Grundlagen/excel_kaverne_erzeugen.py`.
+Reihenfolge: `Reines_CO2/01–04` → `Begleitstoffe_CO2/01–04` → `Begleitstoffe_CO2/05` → `Ausspeichergas/06` (→ `06a`) → `Begleitstoffe_CO2/10` → `10a`, `10b` → `Grundlagen/excel_kaverne_erzeugen.py`.
 
 ## Die wichtigsten Festlegungen (Fundstellen im Kopf von `kaverne_bausteine.py`)
 

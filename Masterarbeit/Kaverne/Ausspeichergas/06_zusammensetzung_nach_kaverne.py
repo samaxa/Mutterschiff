@@ -5,7 +5,7 @@ Kaverne Schritt 06 - Zusammensetzung des Ausspeichergases (Min- und Max-Fall)
 Was nimmt das CO₂ in der Kaverne auf, und mit welcher Zusammensetzung startet der
 Ausspeicherpfad? Grundlage ist die H₂-Studie Q-089 (UGS für DGMK 2024, Uniper-
 Musterkaverne: frühere Erdgaskaverne, Diesel-Blanket, ölgeschmierter Kolbenverdichter),
-übertragen auf CO₂, ergänzt um die Begleitstoffe der Anlieferung. Statt eines einzigen
+übertragen auf CO₂, ergänzt um die Begleitstoffe der Übergabe. Statt eines einzigen
 Worst Case eine Bandbreite (Besprechung K. Vosbeck 15.10.2026). Werte und Fundstellen:
 ausspeichergas.py (Kopf der Datei) und die Mappe CO2_Ausspeichergas_Zusammensetzung.xlsx
 (dieser Ordner, ein Blatt je Begleitstoff).
@@ -15,10 +15,12 @@ Stand 18.11.2026 (gleiche Rechnung wie die Mappe, Blatt 12):
     S2 | 50.000 Nm³/h | Stillstand 21,67 d
   - Resterdgas als Erdgas H nach OGE 2022 (Q-140): Min Russland, Max Nordsee; Methan,
     C₂ bis C6+, N₂ und CO₂ getrennt statt reinem Methan
-  - aus der Anlieferung (nur Gemisch, Porthos Q-096): H₂S 5 ppm, COS 15 ppm,
-    O₂ 40 ppm, NOx 5 ppm. Seit 27.11.2026 im Min- UND Max-Fall: Die Anlieferung ist in
-    beiden Fällen gleich (Worst-Case-Gemisch + Porthos-Höchstwerte), nur die Einträge aus
-    Kaverne und Verdichter werden als Bandbreite angesetzt.
+  - aus der Übergabe (nur Gemisch, Stand 19.12.2026, einheitliche Liste wie Methodik und Anhang
+    der Masterarbeit): Vorrang haben die Richtwerte des Fernleitungsnetzbetreibers (OGE-Austausch
+    16.09.2026), bei Spannen der obere Wert: H₂S 0,5 ppm, O₂ 10 ppm, NOx 10 ppm, SO₂ 5 ppm.
+    Wo OGE nichts nennt, gilt Porthos/Aramis (Q-096, Q-094): COS = Rest auf Schwefel gesamt
+    20 ppm (20 - 0,5 - 5 = 14,5 ppm, eigene Annahme). Im Min- UND Max-Fall gleich (seit
+    27.11.2026): nur die Einträge aus Kaverne und Verdichter werden als Bandbreite angesetzt.
   - neuer Fall gem_max_ohne_stillstand: Wasser aus dem wärmsten Zustand am Ende des
     Einspeicherns (a_w = 1), wenn ohne Stillstand ausgespeichert wird
   - Verdichteröl nur mit Verdichter (S2): Min 0,135, Max 0,260 kg je 10⁵ Nm³ (Q-089 Tab. 20)
@@ -28,11 +30,10 @@ Zustände aus den vorigen Schritten:
   Kaverne voll / leer / Ende Einspeichern   ../Reines_CO2/kavernenzyklus.json bzw. ../Begleitstoffe_CO2/...
   Bohrlochkopf                              .../bohrlochkopf.json -> fällt am Kopf freies Wasser aus?
 
-Randbedingung Rückgabe (Stand 27.11.2026): Das ausgespeicherte CO₂ muss mindestens wieder
-die Qualität der Anlieferung erreichen. Wasser: H₂O ≤ 30 ppm nach Abstimmung mit dem
-Fernleitungsnetzbetreiber (OGE-Austausch 16.09.2026). Übrige Spurenstoffe nach Porthos
-(Q-096): H₂S ≤ 5 ppm, Schwefel gesamt ≤ 20 ppm, O₂ ≤ 40 ppm, NOx ≤ 5 ppm; Druck mindestens
-91 bar (OGE). -> was die Aufbereitung entfernen muss. Der CO₂-Gehalt ist für die Rückgabe
+Randbedingung Rückgabe (Stand 19.12.2026): Das ausgespeicherte CO₂ muss mindestens wieder
+die Qualität der Übergabe erreichen, also dieselbe Liste: H₂O ≤ 30 ppm, H₂S ≤ 0,5 ppm,
+O₂ ≤ 10 ppm, NOx ≤ 10 ppm, SO₂ ≤ 5 ppm (OGE-Austausch 16.09.2026), Schwefel gesamt ≤ 20 ppm
+(Q-096, Q-094); Druck mindestens 91 bar (OGE). -> was die Aufbereitung entfernen muss. Der CO₂-Gehalt ist für die Rückgabe
 kein Bewertungskriterium (17.11.2026).
 
 Ausgabe: Konsole, abb_K06_wasser.png, abb_K06_eintraege.png,
@@ -66,6 +67,15 @@ ERDGAS_H = {
                      **{"n-Butane": 0.07, "n-Pentane": 0.01, "n-Hexane": 0.01}),
 }
 
+# Spurenstoffe bei der Übergabe in mol-ppm, im Min- und Max-Fall gleich (Stand 19.12.2026).
+# Rangfolge: 1. OGE-Austausch 16.09.2026 (bei Spannen der obere Wert), 2. DIN EN 18397 (nennt für
+# Spurenstoffe noch keine Werte), 3. Porthos/Aramis (Q-096, Q-094) für alles, wozu beide nichts sagen.
+UEBERGABE = dict(h2s_feed_ppm=0.5,     # OGE: < 0,5 ppm
+                 o2_feed_ppm=10.0,     # OGE: ca. 10 ppm (vorher Porthos 40)
+                 nox_feed_ppm=10.0,    # OGE: 1,5-10 ppm -> oberer Wert (vorher Porthos 5)
+                 so2_feed_ppm=5.0,     # OGE: SO₂ 2-5 ppm -> oberer Wert (neu)
+                 cos_feed_ppm=14.5)    # Rest auf Schwefel gesamt 20 ppm (Q-096, Q-094): 20 - 0,5 - 5, eigene Annahme
+
 # Bandbreite je Eintrag (Spalten Min/Max der Blätter 04 bis 11)
 BANDBREITE = {
     "min": dict(a_w_voll=ag.A_W_SOLE, a_w_leer=1.0,            # Q-089 Abschn. 6.5, Q-137 Abschn. 3
@@ -73,25 +83,23 @@ BANDBREITE = {
                 blanket_m3=0.084, aromaten=0.07,               # Q-089 Tab. 10 Fall 4a; Q-142
                 oel_kg=0.135,                                  # Q-089 Tab. 20, nur mit Verdichter (S2)
                 h2s_mikro_ppm=0.0, ch4_mikro_ppm=0.0,          # Mikroben gehemmt
-                h2s_feed_ppm=5.0, cos_feed_ppm=15.0,           # Anlieferung wie Max-Fall (Porthos Q-096)
-                o2_feed_ppm=40.0, nox_feed_ppm=5.0),           # Porthos Q-096
+                **UEBERGABE),                                  # Übergabe wie Max-Fall
     "max": dict(a_w_voll=ag.A_W_AUSLEGUNG, a_w_leer=ag.A_W_AUSLEGUNG,
                 finger_m3=2000.0, erdgas="Nordsee",
                 blanket_m3=1.76, aromaten=0.38,                # Q-089 Tab. 10 Fall 4c; 30 % Mono + 8 % PAK (Q-141)
                 oel_kg=0.260,
                 h2s_mikro_ppm=10.0, ch4_mikro_ppm=50.0,        # Q-089 Abschn. 6.4.2/6.4.3, Tab. 20
-                h2s_feed_ppm=5.0, cos_feed_ppm=15.0,           # Porthos Q-096: H₂S 5, Schwefel gesamt 20 ppm
-                o2_feed_ppm=40.0, nox_feed_ppm=5.0),           # Porthos Q-096
+                **UEBERGABE),
 }
 RHO_DIESEL, M_DIESEL = 827.7, 230.0     # kg/m³ (Q-089 Tab. 12, 50 °C / 210 bar), g/mol (Tab. 11: 121-315, Mitte)
 DIESEL_LEICHT = 0.004                   # Massenanteil unter 200 °C (C6 bis etwa C10), Q-089 Siedeanalyse
 M_OEL = 300.0                           # g/mol (Q-089 Tab. 5: 270-320)
 RESTSOLE_ANTEIL = 0.01                  # 1 % von V (Q-003 Kap. 9.3.2.4: ≤ 1 %); nur Information
 AUSSALZFAKTOR = 0.345                   # Henry-Faktor Wasser/Sole 100/290 MPa (Q-136 Anhang A)
-# Rückgabe ins Netz: Wasser nach Abstimmung mit OGE, übrige Spurenstoffe Anlieferqualität (Porthos Q-096),
-# Druck nach OGE (Stand 27.11.2026)
-RUECKGABE = dict(H2O_ppm=30.0, H2S_ppm=5.0, S_ges_ppm=20.0, O2_ppm=40.0, NOx_ppm=5.0, p_min=91.0,
-                 quelle="H2O nach Abstimmung mit OGE (16.09.2026); übrige Spurenstoffe Porthos Q-096; p_min nach OGE")
+# Rückgabe ins Netz: dieselbe Liste wie bei der Übergabe, Druck nach OGE (Stand 19.12.2026)
+RUECKGABE = dict(H2O_ppm=30.0, H2S_ppm=0.5, SO2_ppm=5.0, S_ges_ppm=20.0, O2_ppm=10.0, NOx_ppm=10.0, p_min=91.0,
+                 quelle="H2O, H2S, O2, NOx, SO2 nach Abstimmung mit OGE (16.09.2026); Schwefel gesamt Porthos "
+                        "Q-096 / Aramis Q-094; p_min nach OGE")
 
 # Fälle wie die Spalten D bis I der Mappe (02_Kaverne Abschn. 6)
 FAELLE = {
@@ -116,7 +124,8 @@ BASIS = {"rein": {"CO2": 1.0}, "gem": {name: x / 100 for _, name, x, _ in kb.gw.
 M_MISCH = {"rein": PropsSI("M", "CO2") * 1000, "gem": kb.gw.gemisch().molar_mass() * 1000}   # g/mol
 NICHT_COOLPROP = ("NOx", "Diesel (C10-C20)", "Verdichteroel")
 REIHENFOLGE = ["CO2", "Nitrogen", "Argon", "Methane", "Ethane", "Propane", "n-Butane", "n-Pentane", "n-Hexane",
-               "Hydrogen", "CarbonMonoxide", "HydrogenSulfide", "CarbonylSulfide", "Oxygen", *NICHT_COOLPROP]
+               "Hydrogen", "CarbonMonoxide", "HydrogenSulfide", "CarbonylSulfide", "SulfurDioxide", "Oxygen",
+               *NICHT_COOLPROP]
 
 
 def zustaende(stoff):
@@ -185,10 +194,10 @@ for fall, C in FAELLE.items():
     if gem:
         dazu("Hydrogen", -4 * n_ch4_mik)                                     # 4 H₂ + CO₂ -> CH₄ + 2 H₂O
 
-    # Anlieferung (Blätter 08, 11): nur Gemisch, im Min- und Max-Fall gleich (27.11.2026)
+    # Übergabe (Blätter 08, 11): nur Gemisch, im Min- und Max-Fall gleich (27.11.2026, Werte 19.12.2026)
     feed = {k: (B[p] if gem else 0.0) * 1e-6 * n_tot for k, p in
             (("HydrogenSulfide", "h2s_feed_ppm"), ("CarbonylSulfide", "cos_feed_ppm"),
-             ("Oxygen", "o2_feed_ppm"), ("NOx", "nox_feed_ppm"))}
+             ("SulfurDioxide", "so2_feed_ppm"), ("Oxygen", "o2_feed_ppm"), ("NOx", "nox_feed_ppm"))}
     for k, n in feed.items():
         dazu(k, n)
 
@@ -225,8 +234,9 @@ for fall, C in FAELLE.items():
         ppm=dict(Wasser=1e6 * y_h2o, Resterdgas_CH4=ppm(rest.get("Methane", 0.0)), Resterdgas_C2plus=ppm(c2plus),
                  Resterdgas_N2_CO2=ppm(rest.get("Nitrogen", 0.0) + rest.get("CO2", 0.0)),
                  CH4_mikrobiell=ppm(n_ch4_mik), H2S_mikrobiell=ppm(n_h2s_mik),
-                 H2S_Anlieferung=ppm(feed["HydrogenSulfide"]), COS_Anlieferung=ppm(feed["CarbonylSulfide"]),
-                 O2_Anlieferung=ppm(feed["Oxygen"]), NOx_Anlieferung=ppm(feed["NOx"]),
+                 H2S_Uebergabe=ppm(feed["HydrogenSulfide"]), COS_Uebergabe=ppm(feed["CarbonylSulfide"]),
+                 SO2_Uebergabe=ppm(feed["SulfurDioxide"]),
+                 O2_Uebergabe=ppm(feed["Oxygen"]), NOx_Uebergabe=ppm(feed["NOx"]),
                  Diesel=diesel_ppm, Verdichteroel=1e6 * y_oel),
         aromaten_ppm=dict(Diesel_gesamt_Aramis=diesel_ppm * B["aromaten"],
                           Diesel_C6_C10_Porthos=diesel_ppm * DIESEL_LEICHT,
@@ -242,9 +252,12 @@ for fall, C in FAELLE.items():
                        H2O_entfernen_kg_h=(y_h2o - RUECKGABE["H2O_ppm"] * 1e-6) / (1 - y_h2o) * RATE * ag.N_NORM
                        * ag.M_H2O / 1000,
                        H2S_entfernen_ppm=max(h2s_ges - RUECKGABE["H2S_ppm"], 0.0),
-                       Schwefel_gesamt_ppm=h2s_ges + 1e6 * feucht["CarbonylSulfide"],
-                       Schwefel_gesamt_entfernen_ppm=max(h2s_ges + 1e6 * feucht["CarbonylSulfide"]
-                                                         - RUECKGABE["S_ges_ppm"], 0.0)))
+                       Schwefel_gesamt_ppm=h2s_ges + 1e6 * (feucht["CarbonylSulfide"] + feucht["SulfurDioxide"]),
+                       Schwefel_gesamt_entfernen_ppm=max(h2s_ges + 1e6 * (feucht["CarbonylSulfide"]
+                                                                          + feucht["SulfurDioxide"])
+                                                         - RUECKGABE["S_ges_ppm"], 0.0),
+                       Schwefel_nach_Entschwefelung_ppm=min(h2s_ges, RUECKGABE["H2S_ppm"])
+                       + 1e6 * (feucht["CarbonylSulfide"] + feucht["SulfurDioxide"])))
 
 # ---- Konsole -------------------------------------------------------------------------------------
 for fall, d in details.items():
@@ -329,7 +342,7 @@ fig.savefig(ORDNER / "abb_K06_eintraege.png", dpi=160)
 plt.close(fig)
 
 kb.speichere_json(ORDNER, "zusammensetzung_nach_kaverne.json", dict(
-    stand="27.11.2026", auslegungsfall="gem_max", rate=RATE_TXT, zyklus=ZYKLUS, rueckgabe=RUECKGABE,
+    stand="19.12.2026", auslegungsfall="gem_max", rate=RATE_TXT, zyklus=ZYKLUS, rueckgabe=RUECKGABE,
     annahmen=dict(faelle=FAELLE, bandbreite=BANDBREITE, erdgas_h_mol_prozent=ERDGAS_H, V_ref_q089=V_REF_Q089,
                   rho_diesel=RHO_DIESEL, M_diesel=M_DIESEL, diesel_leicht=DIESEL_LEICHT, M_oel=M_OEL,
                   restsole_anteil=RESTSOLE_ANTEIL, aussalzfaktor=AUSSALZFAKTOR,

@@ -7,9 +7,9 @@ Worst-Case-Gemisch Anlieferung"):
 
   Komponente   mol-%   Beleg
   CO2          95,0    DIN EN 18397 / ISO 27913
-  N2            2,4    Porthos-Grenzwert
-  Ar            1,0    ca. Oxyfuel-Zusammensetzung
-  CH4           1,0    Porthos-Grenzwert
+  N2            2,4    Grenzwert Porthos und Aramis
+  Ar            1,0    Restgröße bis 5 mol-% (DIN EN 18397), eigene Annahme
+  CH4           1,0    Grenzwert Porthos und Aramis
   H2            0,5    DIN EN 18397 / DVGW C 260
   CO            0,1    DIN EN 18397 (1000 ppm)
   Σ Begleitst.  5,0    = Grenze DIN EN 18397
@@ -49,9 +49,9 @@ import CoolProp.CoolProp as CP
 # (Anzeigename, CoolProp-Name, mol-%, Beleg)
 ZUSAMMENSETZUNG = [
     ("CO₂", "CO2",            95.0, "DIN EN 18397 / ISO 27913"),
-    ("N₂",  "Nitrogen",        2.4, "Porthos-Grenzwert"),
-    ("Ar",  "Argon",           1.0, "ca. Oxyfuel-Zusammensetzung"),
-    ("CH₄", "Methane",         1.0, "Porthos-Grenzwert"),
+    ("N₂",  "Nitrogen",        2.4, "Grenzwert Porthos (Q-096) und Aramis (Q-094)"),
+    ("Ar",  "Argon",           1.0, "Restgröße bis 5 mol-% (DIN EN 18397), eigene Annahme"),
+    ("CH₄", "Methane",         1.0, "Grenzwert Porthos (Q-096) und Aramis (Q-094)"),
     ("H₂",  "Hydrogen",        0.5, "DIN EN 18397 / DVGW C 260"),
     ("CO",  "CarbonMonoxide",  0.1, "DIN EN 18397 (1000 ppm)"),
 ]

@@ -1,0 +1,289 @@
+{
+ "quelle": "05_stoffpaare_huellkurve.py",
+ "coolprop": "8.0.0",
+ "A_stoffpaare": [
+  {
+   "stoff": "N2",
+   "coolprop": "Nitrogen",
+   "gruppe": "Grundgas",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Gernert-Thesis-2013",
+   "departure": true
+  },
+  {
+   "stoff": "Ar",
+   "coolprop": "Argon",
+   "gruppe": "Grundgas",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Gernert-Thesis-2013",
+   "departure": true
+  },
+  {
+   "stoff": "CH4",
+   "coolprop": "Methane",
+   "gruppe": "Grundgas",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Kunz-JCED-2012",
+   "departure": true
+  },
+  {
+   "stoff": "H2",
+   "coolprop": "Hydrogen",
+   "gruppe": "Grundgas",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Kunz-JCED-2012",
+   "departure": false
+  },
+  {
+   "stoff": "CO",
+   "coolprop": "CarbonMonoxide",
+   "gruppe": "Grundgas",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Gernert-Thesis-2013",
+   "departure": false
+  },
+  {
+   "stoff": "H2O",
+   "coolprop": "Water",
+   "gruppe": "reaktiv",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Gernert-Thesis-2013",
+   "departure": true
+  },
+  {
+   "stoff": "O2",
+   "coolprop": "Oxygen",
+   "gruppe": "reaktiv",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Gernert-Thesis-2013",
+   "departure": false
+  },
+  {
+   "stoff": "H2S",
+   "coolprop": "HydrogenSulfide",
+   "gruppe": "reaktiv",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Kunz-JCED-2012",
+   "departure": false
+  },
+  {
+   "stoff": "SO2",
+   "coolprop": "SulfurDioxide",
+   "gruppe": "reaktiv",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Bell-JCED-2016",
+   "departure": false
+  },
+  {
+   "stoff": "COS",
+   "coolprop": "CarbonylSulfide",
+   "gruppe": "reaktiv",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Bell-JCED-2016",
+   "departure": false
+  },
+  {
+   "stoff": "NOx (Probe N2O)",
+   "coolprop": "NitrousOxide",
+   "gruppe": "reaktiv",
+   "reinstoff": true,
+   "rechenbar": false,
+   "quelle": null,
+   "departure": null
+  },
+  {
+   "stoff": "NH3",
+   "coolprop": "Ammonia",
+   "gruppe": "reaktiv",
+   "reinstoff": true,
+   "rechenbar": false,
+   "quelle": null,
+   "departure": null
+  },
+  {
+   "stoff": "Methanol",
+   "coolprop": "Methanol",
+   "gruppe": "organisch",
+   "reinstoff": true,
+   "rechenbar": false,
+   "quelle": null,
+   "departure": null
+  },
+  {
+   "stoff": "Ethanol",
+   "coolprop": "Ethanol",
+   "gruppe": "organisch",
+   "reinstoff": true,
+   "rechenbar": false,
+   "quelle": null,
+   "departure": null
+  },
+  {
+   "stoff": "n-Butan",
+   "coolprop": "n-Butane",
+   "gruppe": "organisch",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Kunz-JCED-2012",
+   "departure": false
+  },
+  {
+   "stoff": "n-Octan",
+   "coolprop": "n-Octane",
+   "gruppe": "organisch",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Kunz-JCED-2012",
+   "departure": false
+  },
+  {
+   "stoff": "n-Decan",
+   "coolprop": "n-Decane",
+   "gruppe": "organisch",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Kunz-JCED-2012",
+   "departure": false
+  },
+  {
+   "stoff": "Benzol",
+   "coolprop": "Benzene",
+   "gruppe": "organisch",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Bell-JCED-2016",
+   "departure": false
+  },
+  {
+   "stoff": "Toluol",
+   "coolprop": "Toluene",
+   "gruppe": "organisch",
+   "reinstoff": true,
+   "rechenbar": true,
+   "quelle": "Bell-JCED-2016",
+   "departure": false
+  },
+  {
+   "stoff": "MEA",
+   "coolprop": "MEA",
+   "gruppe": "organisch",
+   "reinstoff": false,
+   "rechenbar": false,
+   "quelle": null,
+   "departure": null
+  },
+  {
+   "stoff": "MDEA",
+   "coolprop": "MDEA",
+   "gruppe": "organisch",
+   "reinstoff": false,
+   "rechenbar": false,
+   "quelle": null,
+   "departure": null
+  },
+  {
+   "stoff": "MEG",
+   "coolprop": "EthyleneGlycol",
+   "gruppe": "organisch",
+   "reinstoff": false,
+   "rechenbar": false,
+   "quelle": null,
+   "departure": null
+  },
+  {
+   "stoff": "TEG",
+   "coolprop": "TEG",
+   "gruppe": "organisch",
+   "reinstoff": false,
+   "rechenbar": false,
+   "quelle": null,
+   "departure": null
+  },
+  {
+   "stoff": "HCN",
+   "coolprop": "HydrogenCyanide",
+   "gruppe": "weitere",
+   "reinstoff": false,
+   "rechenbar": false,
+   "quelle": null,
+   "departure": null
+  },
+  {
+   "stoff": "Hg",
+   "coolprop": "Mercury",
+   "gruppe": "weitere",
+   "reinstoff": false,
+   "rechenbar": false,
+   "quelle": null,
+   "departure": null
+  }
+ ],
+ "B_huellkurve": {
+  "6 Komponenten": {
+   "ok": true,
+   "punkte": 82,
+   "T_min_C": -153.1178325437297,
+   "t_s": 0.09
+  },
+  "+ H2O 30 (Uebergabe)": {
+   "ok": false,
+   "fehler": "solver_rho_Tp was unable to find a solution for T=   156.135, p=       100, with guess value    51271.4 with error: Householder4 reached maximum number of iterations",
+   "t_s": 0.0
+  },
+  "+ H2O 1": {
+   "ok": false,
+   "fehler": "solver_rho_Tp was unable to find a solution for T=      -nan, p=       100, with guess value    63588.9 with error: p is not a valid number",
+   "t_s": 0.0
+  },
+  "+ O2 10 (Uebergabe)": {
+   "ok": true,
+   "punkte": 84,
+   "T_min_C": -153.1178884905118,
+   "t_s": 0.16
+  },
+  "+ O2 40 (DVGW)": {
+   "ok": true,
+   "punkte": 91,
+   "T_min_C": -153.1180570528136,
+   "t_s": 0.18
+  },
+  "+ H2S 0,5 (Uebergabe)": {
+   "ok": true,
+   "punkte": 82,
+   "T_min_C": -153.11783421379317,
+   "t_s": 0.15
+  },
+  "+ H2S 5 (DVGW)": {
+   "ok": true,
+   "punkte": 81,
+   "T_min_C": -153.1178508386281,
+   "t_s": 0.17
+  },
+  "+ O2 + H2S (DVGW, ohne Wasser)": {
+   "ok": true,
+   "punkte": 91,
+   "T_min_C": -153.11807533571942,
+   "t_s": 0.29
+  },
+  "9 Komponenten (Uebergabe)": {
+   "ok": false,
+   "fehler": "solver_rho_Tp was unable to find a solution for T=   156.135, p=       100, with guess value    51271.3 with error: Householder4 reached maximum number of iterations",
+   "t_s": 0.0
+  },
+  "9 Komponenten (DVGW)": {
+   "ok": false,
+   "fehler": "solver_rho_Tp was unable to find a solution for T=   156.135, p=       100, with guess value      65115 with error: The molar density of -1212.557639 mol/m3 is below the minimum of 0.000000 mol/m3",
+   "t_s": 0.01
+  }
+ }
+}

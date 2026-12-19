@@ -15,7 +15,7 @@ Gemisch (mol-%): 95 % CO₂, 2,4 % N₂, 1 % Ar, 1 % CH₄, 0,5 % H₂, 0,1 % CO
 Begleitstoffe_CO2/
 ├── README.md
 ├── Grundlagen/      Annahmen, Stoffdaten, Excel-Mappe, Doku Stoffmodelle
-├── Stoffmodell/     01 Phasendiagramm, 02 Validierung
+├── Stoffmodell/     01 Phasendiagramm, 02 Validierung, 03 Abgrenzung, 04 Sensitivität, 05 Stoffpaare und Hüllkurve
 ├── Prozesskette/    03 S1 und S2, 04 Vergleich der S2-Wege
 └── Abbildungen/     alle Abbildungen und die Ergebnisdateien (s1_, s2_, phasenpfade_, kuehlung_, massenstrom_ergebnisse.json)
 ```
@@ -38,6 +38,7 @@ Die Skripte finden die Dateien in `Grundlagen/` selbst und speichern ihre Abbild
 | `Stoffmodell/01_phasendiagramm_rein_vs_gemisch.py` | p-T-Diagramm reines CO₂ vs. Gemisch mit den aktuellen Betriebspunkten | `gemisch_worstcase`, `einspeicherung_bausteine` | `abb_phasendiagramm_rein_vs_gemisch.png`; schlicht ohne Betriebspunkte: `abb_phasendiagramm_rein_schlicht.png`, `abb_phasendiagramm_gemisch_schlicht.png` |
 | `Stoffmodell/02_validierung_stoffmodelle.py` | Prüft CoolProp gegen thermopack (GERG-2008, Peng-Robinson, SRK) → Unsicherheit der Phasengrenze ±3 bar | `gemisch_worstcase`, `pip install thermopack` | `abb_validierung_phasengrenze.png`, `abb_validierung_rein_co2.png` |
 | `Stoffmodell/03_abgrenzung_spurenstoffe.py` | Abgrenzung der Spurenstoffe: welche CoolProp rechnen kann (10 von 20), Vergleich 6 gegen 9 Komponenten (≤ 0,025 bar), Gegenprobe Kohlenwasserstoffe | `gemisch_worstcase` | `abb_abgrenzung_spurenstoffe.png`, `abgrenzung_spurenstoffe.json` |
+| `Stoffmodell/05_stoffpaare_huellkurve.py` | Stoffpaare mit CO₂ in CoolProp 8.0.0: Quelle der Parameter (Gernert, GERG-2008, Bell und Lemmon) und Departure-Funktion je Paar (beide CAS-Reihenfolgen); warum die Hüllkurvenverfolgung mit Wasser abbricht (schon ab 1 ppm-mol, O₂ und H₂S stören nicht) | `gemisch_worstcase` | `stoffpaare_huellkurve.json` |
 | `Prozesskette/03_S1_pumpe_gemisch.py` | Zieldruck am Kopf im Stillstand (Gassäule) und im Betrieb (strömende Säule, 50.000/100.000 Nm³/h); S1 Pumpe 91 bar → Zieldruck im Betrieb; rein vs. Gemisch; Kontrolle gegen die Mappe | `einspeicherung_bausteine`, `Kaverne/Grundlagen/kaverne_bausteine` | `abb_gassaeule_rein_vs_gemisch.png`, `s1_ergebnisse.json` |
 | `Prozesskette/03_S2_verdichtung_kuehlung_pumpe_gemisch.py` | S2: Verdichter 30 → 55 bar, Zwischenkühler 40 °C, Verdichter → 91 bar, Kühler 26 °C, Pumpe auf den Zieldruck im Betrieb; Prüfungen (95 °C, Z > 0,65 bzw. ≥ 0,7, Dichte ≥ 500 kg/m³); rein vs. Gemisch; Kontrolle gegen die Mappe | `einspeicherung_bausteine`, `Kaverne/Grundlagen/kaverne_bausteine` | `abb_einspeicherpfad_gemisch.png`, `abb_arbeit_rein_vs_gemisch.png`, `s2_ergebnisse.json` |
 | `Prozesskette/04_phasenpfade_vergleich.py` | Begründung für den S2-Weg: vergleicht fünf Wege A–E (Zieldruck aus `s2_ergebnisse.json`) | `einspeicherung_bausteine`, `pip install scipy` | `abb_phasenpfade_gemisch.png`, `abb_kuehltemperatur_pumpeneintritt.png`, `phasenpfade_ergebnisse.json` |
@@ -45,7 +46,7 @@ Die Skripte finden die Dateien in `Grundlagen/` selbst und speichern ihre Abbild
 | `Prozesskette/06_massenstrom_volumenstroeme.py` | Ein Massenstrom, viele Volumenströme: tatsächlicher Volumenstrom an jedem Zustandspunkt S1/S2 | `s1_ergebnisse.json`, `s2_ergebnisse.json` | `abb_volumenstroeme.png`, `massenstrom_ergebnisse.json` |
 | `Prozesskette/07_fliessbild_einspeicherpfad.py` | Fließbild des Einspeicherpfads (reines CO₂, 50.000 Nm³/h), S1 und S2 auf einem Raster, je Weg bei voller Kaverne (Pumpe) und bei leerer Kaverne (S1 Vorwärmung, S2 Bypass). Zwei Fassungen: Grundfließschema nach DIN EN ISO 10628-1 für die Arbeit, Kartenbild für Präsentationen. Gibt die Stromtabelle aus (Stand 10.12.2026) | `s1_ergebnisse.json`, `s2_ergebnisse.json`, `Kaverne/Reines_CO2/kavernenzyklus.json` und `einspeicherstrategie.json`, `kaverne_bausteine` | `abb_fliessbild_einspeicherpfad_din.png` und `.pdf`, `abb_fliessbild_einspeicherpfad_karten.png`, `fliessbild_ergebnisse.json` |
 
-Reihenfolge zum Neurechnen: `01` → `02` → `03` → `04` (Stoffmodell) → `03_S1` → `03_S2` → `04` → `05` → `06` → `07` (Prozesskette). `03_S1` und `03_S2` brauchen `Kaverne/Grundlagen/kaverne_bausteine.py` (strömende Säule); `04`, `06` und `07` lesen die JSON-Dateien von `03_S1`/`03_S2`; `07` braucht außerdem `Kaverne/Reines_CO2/03` und `07` (leere Kaverne wie in `08_einspeicherpfad_empfehlung.py`).
+Reihenfolge zum Neurechnen: `01` → `02` → `03` → `04` → `05` (Stoffmodell) → `03_S1` → `03_S2` → `04` → `05` → `06` → `07` (Prozesskette). `03_S1` und `03_S2` brauchen `Kaverne/Grundlagen/kaverne_bausteine.py` (strömende Säule); `04`, `06` und `07` lesen die JSON-Dateien von `03_S1`/`03_S2`; `07` braucht außerdem `Kaverne/Reines_CO2/03` und `07` (leere Kaverne wie in `08_einspeicherpfad_empfehlung.py`).
 
 ## Wer nutzt die Dateien noch?
 
